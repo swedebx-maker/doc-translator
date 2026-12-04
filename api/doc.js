@@ -29,6 +29,7 @@ module.exports = async (req, res) => {
               code: m.code,
               title: m.title || '',
               kind: m.kind || 'pdf',
+              src: m.src || '', tgt: m.tgt || '',
               created: m.created || 0,
               pages: (m.pages || []).length,
               file: !!m.file
@@ -72,7 +73,9 @@ module.exports = async (req, res) => {
         const m = body.meta;
         const meta = {
           code, title: String(m.title || '').slice(0, 120), kind: String(m.kind || 'pdf'), created: Date.now(),
-          pages: m.pages.slice(0, 400).map(p => ({ w: +p.w || 0, h: +p.h || 0, uk: String(p.uk || ''), sv: String(p.sv || ''),
+          src: String(m.src || '').slice(0, 8), tgt: String(m.tgt || '').slice(0, 8), v: String(m.v || '').slice(0, 8),
+          pages: m.pages.slice(0, 400).map(p => ({ w: +p.w || 0, h: +p.h || 0, pw: +p.pw || 0, ph: +p.ph || 0,
+            uk: String(p.uk || ''), sv: String(p.sv || ''), bg: String(p.bg || ''),
             blocks: Array.isArray(p.blocks) ? p.blocks.slice(0, 300) : [] })),
           file: m.file ? String(m.file) : '', original: m.original ? String(m.original) : ''
         };

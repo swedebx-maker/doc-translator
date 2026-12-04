@@ -1,1683 +1,185 @@
 <!DOCTYPE html>
-<html lang="uk" translate="no" class="notranslate">
+<html lang="uk" translate="no" class="notranslate" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060606">
+<meta name="theme-color" content="#18181b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>ПЕРЕКЛАД · svenska -> українська</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23060606'/%3E%3Cpath fill='%23c3252c' d='M1 1h6v1H1zM1 2h1v5H1zM6 2h1v5H6z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Переклад документів</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#060606; --panel:#0e0e0e; --panel-2:#151515; --line:#232323; --line-2:#2e2e2e;
-  --text:#d8d2d2; --dim:#6f6868; --dim-2:#4a4545;
-  --red:#c3252c; --red-d:#7a1418; --red-dd:#3a0a0c; --red-l:#ff5a5f;
-  
-  --px: 'Sofia Sans', sans-serif;
-  --logo: 'Sofia Sans', sans-serif;
-
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--px);overflow:hidden;}
-body{-webkit-font-smoothing:none;font-smooth:never;}
-button,input{font:inherit;color:inherit;}
-button{cursor:pointer;border:none;background:none;}
-.hidden{display:none !important;}
-::selection{background:var(--red-d);color:#fff;}
-
-/* ---------- сцена: зірки і піксельний горизонт ---------- */
-#scene{position:fixed;inset:0;z-index:0;pointer-events:none;}
-#scene svg{position:absolute;left:0;bottom:0;width:100%;height:46vh;}
-#stars{position:absolute;inset:0;}
-#stars i{position:absolute;width:3px;height:3px;background:#3a3434;}
-#stars i.r{background:var(--red-d);}
-#stars i.b{width:4px;height:4px;background:#5a5252;}
-@keyframes tw{50%{opacity:.25;}}
-#stars i.t{animation:tw 3.5s steps(2) infinite;}
-
-/* ---------- піксельні рамки (сходинки) ---------- */
-.px{clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;background:var(--panel-2);color:var(--text);
-  box-shadow:inset 0 0 0 3px var(--line-2), inset -3px -6px 0 3px #090909, inset 3px 3px 0 3px #222;
-  font-size:12px;letter-spacing:0;text-transform:uppercase;transition:transform .06s;}
-.btn:hover{background:#1b1b1b;}
-.btn:active{transform:translateY(3px);}
-.btn.red{background:var(--red-d);color:#ffe9e9;box-shadow:inset 0 0 0 3px #a01c22, inset -3px -6px 0 3px #4d0c0f, inset 3px 3px 0 3px #b8333a;}
-.btn.red:hover{background:#8c181d;}
-.btn.small{padding:8px 12px;font-size:10px;gap:6px;}
-.btn:disabled{opacity:.4;pointer-events:none;}
-.ico{width:1.2em;height:1.2em;display:inline-block;image-rendering:pixelated;}
-
-/* ---------- екрани ---------- */
-.screen{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px 18vh;}
-
-
-#lang{position:fixed;top:16px;right:16px;z-index:5;display:flex;gap:0;}
-#lang button{padding:6px 10px;font-size:10px;color:var(--dim);background:var(--panel);box-shadow:inset 0 0 0 2px var(--line);}
-#lang button.on{color:#fff;background:var(--red-dd);box-shadow:inset 0 0 0 2px var(--red-d);}
-
-.logo{font-family:var(--logo);font-size:clamp(26px,5.5vw,56px);font-weight:400;color:#ffffff;line-height:1;
-  text-shadow:4px 4px 0 #000000;}
-.tag{margin-top:22px;font-size:clamp(10px,1.5vw,14px);color:var(--dim);letter-spacing:0;text-transform:uppercase;}
-.tag .arr{color:var(--red);}
-
-.drop{margin-top:44px;width:min(560px,92vw);padding:30px 24px 26px;background:var(--panel);text-align:center;position:relative;
-  box-shadow:inset 0 0 0 3px var(--line-2), inset 0 -6px 0 3px #0a0a0a;}
-.drop.over{background:#1a0a0b;box-shadow:inset 0 0 0 3px var(--red);}
-.drop .btn{width:100%;font-size:14px;padding:16px;}
-.drop .hint{margin-top:10px;font-size:10px;color:var(--dim-2);line-height:1.4;}
-#file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
-
-.codebox{margin-top:22px;width:min(560px,92vw);display:flex;flex-direction:column;align-items:center;gap:10px;}
-.codebox .lbl{font-size:12px;color:var(--dim);}
-.coderow{display:flex;gap:10px;width:100%;}
-#code{flex:1;min-width:0;padding:12px 14px;font-size:18px;text-transform:uppercase;text-align:center;
-  background:#0b0b0b;border:none;outline:none;color:#fff;box-shadow:inset 0 0 0 3px var(--line-2);}
-#code:focus{box-shadow:inset 0 0 0 3px var(--red);}
-#code::placeholder{color:#2e2a2a;}
-.err{min-height:20px;font-size:10px;color:var(--red-l);text-align:center;margin-top:8px;}
-
-.recent{margin-top:22px;width:min(560px,92vw);}
-.recent .lbl{font-size:10px;color:var(--dim-2);text-transform:uppercase;margin-bottom:8px;}
-.recent a{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;margin-bottom:6px;background:var(--panel);color:var(--text);text-decoration:none;font-size:10px;box-shadow:inset 0 0 0 2px var(--line);}
-.recent a:hover{box-shadow:inset 0 0 0 2px var(--red-d);}
-.recent a span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
-.recent a span:last-child{color:var(--red);flex:0 0 auto;}
-
-/* ---------- робота ---------- */
-#work .title{font-size:clamp(14px,2.5vw,20px);max-width:90vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
-.bar{margin-top:34px;width:min(620px,90vw);height:34px;padding:5px;background:#0b0b0b;box-shadow:inset 0 0 0 3px var(--line-2);display:flex;gap:4px;}
-.bar i{flex:1;background:#141414;}
-.bar i.on{background:var(--red);box-shadow:inset 0 -4px 0 var(--red-d);}
-.stage{margin-top:22px;font-size:12px;color:var(--text);min-height:16px;text-align:center;line-height:1.5;}
-.substage{margin-top:8px;font-size:10px;color:var(--dim);min-height:14px;text-align:center;line-height:1.5;}
-.blink{animation:tw 1s steps(2) infinite;}
-#work .btn{margin-top:36px;}
-
-/* ---------- перегляд ---------- */
-#view{padding:0;justify-content:flex-start;background:#000;}
-.vtop{flex:0 0 auto;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;background:#080808;box-shadow:0 3px 0 #111;z-index:3;}
-.vtop .vtitle{flex:1;min-width:0;font-size:10px;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.5;}
-.seg{display:flex;}
-.seg button{padding:8px 12px;font-size:10px;color:var(--dim);background:var(--panel);box-shadow:inset 0 0 0 2px var(--line);}
-.seg button.on{color:#fff;background:var(--red-d);box-shadow:inset 0 0 0 2px #a01c22;}
-.stage-wrap{flex:1 1 auto;width:100%;min-height:0;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;}
-.pages{position:absolute;inset:0;display:flex;transition:transform .28s steps(8);}
-.pg{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:14px;position:relative;}
-.pg .holder{position:relative;max-width:100%;max-height:100%;}
-.pg img{display:block;max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);width:auto;height:auto;image-rendering:auto;box-shadow:0 0 0 2px #1a1a1a;background:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
-.pg .hot{position:absolute;inset:0;}
-.pg .hot i{position:absolute;cursor:pointer;}
-.pg .hot i:hover{outline:2px dashed rgba(195,37,44,.55);}
-.vbot{flex:0 0 auto;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#080808;box-shadow:0 -3px 0 #111;z-index:3;}
-.vbot .count{min-width:90px;text-align:center;font-size:12px;}
-.vbot .sp{flex:1;}
-.tip{position:fixed;z-index:20;max-width:min(520px,92vw);background:#0d0d0d;color:var(--text);padding:16px 18px;font-size:14px;line-height:1.45;
-  box-shadow:inset 0 0 0 3px var(--red-d);}
-.tip .k{font-size:10px;color:var(--red);margin-bottom:6px;}
-.tip .sv{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#fff;-webkit-font-smoothing:antialiased;}
-.tip .uk{font-family:Helvetica,Arial,sans-serif;font-size:12px;color:var(--dim);margin-top:10px;-webkit-font-smoothing:antialiased;}
-.office{flex:1;width:100%;border:none;background:#fff;}
-.office-msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center;color:var(--dim);font-size:12px;line-height:1.6;}
-
-/* ---------- модальне вікно ---------- */
-.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:18px;}
-.modal .box{width:min(520px,94vw);background:var(--panel);padding:28px 24px;text-align:center;box-shadow:inset 0 0 0 3px var(--line-2);}
-.modal .k{font-size:12px;color:var(--dim);}
-.modal .bigcode{font-size:clamp(40px,10vw,70px);color:#fff;margin:12px 0 6px;text-shadow:4px 4px 0 var(--red-dd);}
-.modal .link{font-size:10px;color:var(--red-l);word-break:break-all;margin-top:6px;}
-.modal img{width:170px;height:170px;margin:18px auto 6px;display:block;image-rendering:pixelated;background:#fff;padding:8px;}
-.modal .row{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
-.modal .note{font-size:9px;color:var(--dim);margin-top:16px;line-height:1.6;}
-
-@media (max-width:640px){
-  .vtop .vtitle{display:none;}
-  .vbot .count{min-width:70px;}
-}
-@media (prefers-reduced-motion:reduce){ *{animation:none !important;transition:none !important;} }
-/* головна сторінка: вертикальний скрол на мобільних/iPad */
-#home{
-  justify-content:flex-start;
-  padding-top:12vh;
-  padding-bottom:40vh;
-  overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
-}
-</style>
+<script>try{var th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}</script>
+<link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
-<div id="scene" aria-hidden="true">
-  <div id="stars"></div>
-  <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">
-    <g fill="#1d0608">
-      <rect x="58" y="44" width="24" height="4"/><rect x="52" y="48" width="36" height="4"/><rect x="48" y="52" width="44" height="4"/>
-      <rect x="46" y="56" width="48" height="8"/><rect x="44" y="64" width="52" height="12"/>
-    </g>
-    <g fill="#2a0a0c"><rect x="60" y="48" width="8" height="4"/><rect x="54" y="52" width="8" height="4"/></g>
-    <path fill="#0d0d0d" d="M0 78h12v-4h8v-6h8v-4h6v4h8v6h10v-8h8v-6h8v4h8v6h6v-4h10v-6h8v4h6v8h10v-4h8v-8h8v-4h6v4h8v6h8v6h10v-6h8v-4h8v4h6v6h8v-4h10v-6h8v4h6v8h8v-4h10v-6h6v4h8v8h10v-4h8v-4h8v6h8v44H0z"/>
-    <path fill="#090909" d="M0 92h10v-4h10v-4h12v4h8v-6h10v4h12v6h10v-4h8v-6h10v6h12v4h8v-4h10v-4h12v4h8v6h10v-6h12v-4h8v4h10v6h12v-4h8v-4h10v4h12v6h8v-4h10v-6h12v4h8v4h10v-4h12v6h6v32H0z"/>
-    <rect x="0" y="104" width="320" height="16" fill="#120405"/>
-    <rect x="0" y="104" width="320" height="2" fill="#2a090b"/>
-  </svg>
-</div>
-<div id="lang"><button data-l="uk">UA</button><button data-l="sv">SV</button></div>
-
-<section id="home" class="screen">
-  <div class="logo">ПЕРЕКЛАД</div>
-  <div class="tag">svenska <span class="arr">-></span> українська</div>
-  <div class="drop px" id="drop">
-    <button class="btn red px" id="pick"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2zM0 7h8v1H0z"/></svg><span data-t="upload"></span></button>
-    <div class="hint" data-t="drop"></div>
-    <input type="file" id="file" accept=".pdf,.pptx,.docx,.jpg,.jpeg,.png,.webp,application/pdf,image/*">
-  </div>
-  <div class="codebox">
-    <div class="lbl" data-t="orCode"></div>
-    <div class="coderow">
-      <input id="code" maxlength="5" placeholder="•••••" autocomplete="off" autocapitalize="characters" spellcheck="false">
-      <button class="btn px" id="open" data-t="open"></button>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="./" id="brand">
+      <img class="brand-mark" src="assets/logo.png" alt="">
+      <span data-t="brand">Переклад</span>
+    </a>
+    <nav class="nav" id="nav">
+      <button class="nav-i on" data-go="home"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span data-t="navDocs"></span></button>
+      <button class="nav-i hidden" data-go="batch" id="nav-batch"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2.5"/><path d="M8 4h9.5A2.5 2.5 0 0 1 20 6.5V16"/></svg><span data-t="navFiles"></span><em id="nav-batch-n"></em></button>
+      <button class="nav-i" data-go="code"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 12h.01M11 12h.01M15 12h.01"/></svg><span data-t="navCode"></span></button>
+      <button class="nav-i" data-go="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-t="navHistory"></span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="seg small" id="uilang"><button data-l="uk">UA</button><button data-l="sv">SV</button></div>
+      <button class="icon-btn theme-btn" id="theme-btn" aria-label="theme"><svg viewBox="0 0 24 24"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
-    <div class="err" id="err"></div>
-  </div>
-  <div class="recent hidden" id="recent"></div>
-</section>
+  </aside>
 
-<section id="work" class="screen hidden">
-  <div class="title" id="w-title"></div>
-  <div class="bar" id="w-bar"></div>
-  <div class="stage" id="w-stage"></div>
-  <div class="substage" id="w-sub"></div>
-  <button class="btn small px" id="w-cancel" data-t="cancel"></button>
-</section>
+  <main class="main" id="main">
+    <header class="mtop">
+      <button class="icon-btn" id="m-theme" aria-label="theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <a class="brand" href="./"><img class="brand-mark" src="assets/logo.png" alt=""><span data-t="brand"></span></a>
+      <div class="seg small" id="m-uilang"><button data-l="uk">UA</button><button data-l="sv">SV</button></div>
+    </header>
 
-<section id="view" class="screen hidden">
+    <!-- ГОЛОВНА -->
+    <section id="home" class="screen">
+      <div class="row2">
+        <div class="card tcard">
+          <div class="langbar">
+            <button class="lang-btn" id="src-btn"><span></span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+            <button class="swap" id="swap" aria-label="swap"><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
+            <button class="lang-btn" id="tgt-btn"><span></span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+          </div>
+          <div class="drop" id="drop">
+            <div class="drop-art" aria-hidden="true">
+              <span class="d1">PDF</span><span class="d2">PPTX</span><span class="d3">DOCX</span>
+            </div>
+            <div class="drop-title" data-t="dropTitle"></div>
+            <div class="drop-sub" data-t="dropSub"></div>
+            <button class="btn accent big" id="pick"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span data-t="pick"></span></button>
+            <input type="file" id="file" multiple accept=".pdf,.pptx,.docx,.jpg,.jpeg,.png,.webp,application/pdf,image/*,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          </div>
+        </div>
+        <div class="card ccard" id="code-card">
+          <div class="ccard-head"><h2 data-t="codeTitle"></h2><span class="pill accent" data-t="codePill"></span></div>
+          <p class="muted" data-t="codeSub"></p>
+          <div class="code-row">
+            <input id="code" maxlength="5" placeholder="A1B2C" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+            <button class="btn accent" id="open" data-t="open"></button>
+          </div>
+          <div class="err" id="err"></div>
+          <div class="ccard-art" aria-hidden="true">
+            <div class="mini m1"><i></i><i></i><i></i></div>
+            <div class="mini m2"><i></i><i></i></div>
+            <div class="mini m3"><b>Hej</b><span>→</span><b>Привіт</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-txt">
+          <h1 data-t="heroTitle"></h1>
+          <p data-t="heroSub"></p>
+          <ul class="feats">
+            <li data-t="feat1"></li><li data-t="feat2"></li><li data-t="feat3"></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block" id="history-block">
+        <h3 data-t="recent"></h3>
+        <div class="hist" id="recent"></div>
+      </div>
+
+      <div class="block">
+        <h3 data-t="popular"></h3>
+        <div class="pairs" id="pairs"></div>
+      </div>
+
+      <footer class="foot"><span data-t="footer"></span></footer>
+    </section>
+
+    <!-- ОБРОБКА ОДНОГО ФАЙЛУ -->
+    <section id="work" class="screen hidden">
+      <div class="card wcard">
+        <div class="wfile"><span class="badge" id="w-kind"></span><div class="wtitle" id="w-title"></div></div>
+        <div class="wpair" id="w-pair"></div>
+        <div class="bar"><i id="w-bar"></i></div>
+        <div class="wstage" id="w-stage"></div>
+        <div class="wsub" id="w-sub"></div>
+        <button class="btn ghost" id="w-cancel" data-t="cancel"></button>
+      </div>
+    </section>
+
+    <!-- КІЛЬКА ФАЙЛІВ: 3D-КАРТКИ -->
+    <section id="batch" class="screen hidden">
+      <div class="batch-head">
+        <div>
+          <h1 data-t="batchTitle"></h1>
+          <p class="muted" id="batch-sub"></p>
+        </div>
+        <button class="btn ghost" id="batch-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="addMore"></span></button>
+      </div>
+      <div class="iso-stage" id="iso-stage"><div class="iso-scale" id="iso-scale"><div class="iso" id="iso"></div></div></div>
+      <p class="muted center small" data-t="batchHint"></p>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span data-t="navDocs"></span></button>
+    <button data-go="batch" class="hidden" id="tab-batch"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2.5"/><path d="M8 4h9.5A2.5 2.5 0 0 1 20 6.5V16"/></svg><span data-t="navFiles"></span></button>
+    <button data-go="code"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 12h.01M11 12h.01M15 12h.01"/></svg><span data-t="navCode"></span></button>
+    <button data-go="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-t="navHistory"></span></button>
+  </nav>
+</div>
+
+<!-- ПЕРЕГЛЯД -->
+<section id="view" class="viewer hidden">
   <div class="vtop">
-    <button class="btn small px" id="v-back" aria-label="Назад"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h1v1h1v1h3v2H5v1H4v1H3V6H2V5H1V3h1V2h1z"/></svg></button>
-    <div class="vtitle" id="v-title"></div>
-    <div class="seg" id="v-mode"><button data-m="uk" class="on">UA</button><button data-m="sv">SV</button></div>
-    <button class="btn small px" id="v-share"><span data-t="share"></span></button>
+    <button class="icon-btn" id="v-back" aria-label="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="vtitle"><div id="v-title"></div><small id="v-pair"></small></div>
+    <div class="seg" id="v-mode"><button data-m="orig" data-t="orig"></button><button data-m="tr" data-t="trans" class="on"></button></div>
+    <button class="btn ghost small hidden" id="v-exact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM9 20h6M12 16v4"/></svg><span data-t="exact"></span></button>
+    <button class="btn ghost small hidden" id="v-share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 10.8 7.4-3.6M8.3 13.2l7.4 3.6"/></svg><span></span></button>
+    <button class="btn accent small" id="v-dl"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span></span></button>
   </div>
-  <div class="stage-wrap" id="v-stage"><div class="pages" id="v-pages"></div></div>
-  <iframe class="office hidden" id="v-office" title="document"></iframe>
-  <div class="office-msg hidden" id="v-office-msg"></div>
-  <div class="vbot" id="v-bot">
-    <button class="btn small px" id="v-prev" aria-label="prev"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h1v8H5V7H4V6H3V5H2V3h1V2h1V1h1z"/></svg></button>
-    <div class="count" id="v-count"></div>
-    <button class="btn small px" id="v-next" aria-label="next"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h1v1h1v1h1v1h1v2H5v1H4v1H3v1H2z"/></svg></button>
-    <div class="sp"></div>
-    <button class="btn small px" id="v-dl"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2zM0 7h8v1H0z"/></svg><span data-t="download"></span></button>
+  <div class="vbody" id="v-body">
+    <div class="vpages" id="v-pages"></div>
+    <div class="voffice hidden" id="v-office"></div>
+    <iframe class="vframe hidden" id="v-frame" title="document"></iframe>
+    <div class="vmsg hidden" id="v-msg"></div>
   </div>
+  <div class="vnav" id="v-nav">
+    <button class="icon-btn" id="v-prev" aria-label="prev"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+    <span id="v-count"></span>
+    <button class="icon-btn" id="v-next" aria-label="next"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="vhint" id="v-hint" data-t="tapHint"></div>
 </section>
+
+<div class="pop hidden" id="langpop">
+  <div class="pop-box">
+    <div class="pop-head">
+      <input id="lang-q" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="lang-x" aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="pop-grid" id="lang-grid"></div>
+  </div>
+</div>
 
 <div class="modal hidden" id="share">
-  <div class="box px">
-    <div class="k" data-t="codeLabel"></div>
+  <div class="card mbox">
+    <div class="muted" data-t="codeLabel"></div>
     <div class="bigcode" id="s-code"></div>
-    <div class="link" id="s-link"></div>
+    <div class="slink" id="s-link"></div>
     <img id="s-qr" alt="QR">
-    <div class="note" data-t="shareNote"></div>
-    <div class="row"><button class="btn small px" id="s-copy" data-t="copy"></button><button class="btn small red px" id="s-close">OK</button></div>
+    <p class="muted small" data-t="shareNote"></p>
+    <div class="mrow"><button class="btn ghost" id="s-copy" data-t="copy"></button><button class="btn accent" id="s-close" data-t="close"></button></div>
   </div>
 </div>
 <div class="tip hidden" id="tip"></div>
+<div class="toast hidden" id="toast"></div>
+<div class="dropveil hidden" id="dropveil"><div><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span data-t="dropTitle"></span></div></div>
 
-<script>
-/* =====================================================================
-   ДВИЖОК ПЕРЕВОДА (работает в браузере)
-   ===================================================================== */
-const CDN = {
-  pdfjs: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs',
-  pdfWorker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs',
-  tesseract: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
-  jszip: 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
-  jspdf: 'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
-  blob: 'https://esm.sh/@vercel/blob@2.8.2/client'
-};
-const FONT = 'Helvetica, Arial, "Segoe UI", Roboto, sans-serif';
-const TARGET_LONG = 1800;
-const LETTER = /\p{L}/u;
-
-const _loaded = {};
-function loadScript(src) {
-  if (_loaded[src]) return _loaded[src];
-  return _loaded[src] = new Promise((ok, bad) => {
-    const s = document.createElement('script'); s.src = src; s.async = true;
-    s.onload = () => ok(); s.onerror = () => { delete _loaded[src]; bad(new Error('load ' + src)); };
-    document.head.appendChild(s);
-  });
-}
-let _pdfjs = null;
-async function getPdfjs() {
-  if (_pdfjs) return _pdfjs;
-  _pdfjs = await import(CDN.pdfjs);
-  _pdfjs.GlobalWorkerOptions.workerSrc = CDN.pdfWorker;
-  return _pdfjs;
-}
-
-let _ocr = null, _ocrPsm = null;
-async function getOcr(onProgress) {
-  if (!_ocr) {
-    await loadScript(CDN.tesseract);
-    _ocr = Tesseract.createWorker('swe', 1, {
-      logger: m => { if (onProgress && m.status && /loading|initializ/.test(m.status)) onProgress(m.progress || 0); }
-    });
-  }
-  return _ocr;
-}
-async function ocrCanvas(canvas, psm, onProgress) {
-  const w = await getOcr(onProgress);
-  if (_ocrPsm !== psm) { await w.setParameters({ tessedit_pageseg_mode: String(psm), preserve_interword_spaces: '1' }); _ocrPsm = psm; }
-  const { data } = await w.recognize(canvas, {}, { blocks: true, text: false });
-  const lines = [];
-  (data.blocks || []).forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => lines.push(l))));
-  return lines;
-}
-
-/* ---------- утилиты ---------- */
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-function makeCanvas(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
-// Швидка перевірка: фото/фон (багато кольорів, мало білого) не містить тексту для перекладу — OCR на них пропускаємо
-function imageStats(img) {
-  const c = makeCanvas(48, 48), x = c.getContext('2d', { willReadFrequently: true });
-  x.drawImage(img, 0, 0, 48, 48);
-  const d = x.getImageData(0, 0, 48, 48).data; const bins = new Set(); let white = 0;
-  for (let i = 0; i < d.length; i += 4) {
-    if (d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235) white++;
-    bins.add((d[i] >> 4) << 8 | (d[i + 1] >> 4) << 4 | (d[i + 2] >> 4));
-  }
-  freeCanvas(c);
-  return { white: white / 2304, bins: bins.size };
-}
-function rotateCanvas(c, deg) {
-  const out = makeCanvas(c.height, c.width), x = out.getContext('2d', { willReadFrequently: true });
-  if (deg > 0) { x.translate(out.width, 0); x.rotate(Math.PI / 2); } else { x.translate(0, out.height); x.rotate(-Math.PI / 2); }
-  x.drawImage(c, 0, 0); return out;
-}
-function canvasToBlob(c, type, q) { return new Promise(ok => c.toBlob(b => ok(b), type || 'image/jpeg', q || 0.86)); }
-function freeCanvas(c) { if (c) { c.width = 1; c.height = 1; } }
-const dist = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]);
-const rgb = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
-function median(arr) { const s = arr.slice().sort((a, b) => a - b); return s.length ? s[s.length >> 1] : 0; }
-function interArea(a, b) {
-  const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
-  return w > 0 && h > 0 ? w * h : 0;
-}
-async function pool(items, n, fn) {
-  let i = 0; const out = new Array(items.length);
-  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
-    while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); }
-  }));
-  return out;
-}
-
-class QuotaError extends Error {}
-async function translateTexts(texts, context, tags) {
-  if (!texts.length) return [];
-  for (let attempt = 0; ; attempt++) {
-    let r;
-    try {
-      r = await fetch('/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texts, context, tags: !!tags }) });
-    } catch (e) { if (attempt < 3) { await new Promise(s => setTimeout(s, 1200 * (attempt + 1))); continue; } throw new Error('net'); }
-    if (r.status === 456) throw new QuotaError('quota');
-    if (r.status === 413 && texts.length > 1) {
-      const mid = texts.length >> 1;
-      return (await translateTexts(texts.slice(0, mid), context, tags)).concat(await translateTexts(texts.slice(mid), context, tags));
-    }
-    if (!r.ok) { if (attempt < 2) { await new Promise(s => setTimeout(s, 1500)); continue; } throw new Error('translate ' + r.status); }
-    return (await r.json()).translations;
-  }
-}
-
-const BULLETS = /^[•●▪◦■□➢➤►▶✓✔‣⁃•●-]$/;
-
-function pdfTextItems(tc, vp, pdfjs, page) {
-  const items = [];
-  for (const it of tc.items) {
-    if (!it.str || !it.str.trim()) continue;
-    const tx = pdfjs.Util.transform(vp.transform, it.transform);
-    if (Math.abs(tx[1]) > 0.01 * Math.abs(tx[0]) || Math.abs(tx[2]) > 0.01 * Math.abs(tx[3])) continue;
-    const h = Math.hypot(tx[2], tx[3]); if (h < 4) continue;
-    const st = tc.styles[it.fontName] || {};
-    const asc = st.ascent || 0.86, desc = st.descent || -0.22;
-    let fontName = '', bold = false, italic = false;
-    try { const f = page.commonObjs.get(it.fontName); fontName = (f && (f.name || f.loadedName)) || ''; bold = !!(f && (f.bold || f.black)); italic = !!(f && f.italic); } catch (e) {}
-    if (/bold|black|heavy|semibold|demi/i.test(fontName)) bold = true;
-    if (/italic|oblique/i.test(fontName)) italic = true;
-    items.push({ x0: tx[4], x1: tx[4] + it.width * vp.scale, base: tx[5], top: tx[5] - h * asc, bot: tx[5] - h * desc, h, str: it.str, bold, italic });
-  }
-  return items;
-}
-
-function itemsToLines(items) {
-  items.sort((a, b) => a.base - b.base || a.x0 - b.x0);
-  const clusters = [];
-  for (const it of items) {
-    const c = clusters[clusters.length - 1];
-    if (c && Math.abs(it.base - c.base) < 0.4 * Math.min(it.h, c.h)) { c.items.push(it); }
-    else clusters.push({ base: it.base, h: it.h, items: [it] });
-  }
-  const lines = [];
-  for (const c of clusters) {
-    c.items.sort((a, b) => a.x0 - b.x0);
-    let cur = null;
-    for (const it of c.items) {
-      const gap = cur ? it.x0 - cur.x1 : 0;
-      if (!cur || gap > Math.max(1.6 * it.h, 1.6 * cur.h)) { cur = { items: [], x0: it.x0, x1: it.x1, top: it.top, bot: it.bot, base: it.base, h: it.h, text: '' }; lines.push(cur); }
-      if (cur.items.length) {
-        const prev = cur.items[cur.items.length - 1];
-        const g = it.x0 - prev.x1;
-        if (g > 0.13 * it.h && !/\s$/.test(cur.text) && !/^\s/.test(it.str)) cur.text += ' ';
-      }
-      cur.items.push(it); cur.text += it.str;
-      cur.x1 = Math.max(cur.x1, it.x1); cur.top = Math.min(cur.top, it.top); cur.bot = Math.max(cur.bot, it.bot); cur.h = Math.max(cur.h, it.h);
-    }
-  }
-  for (const l of lines) {
-    const first = l.items[0];
-    if (first && BULLETS.test(first.str.trim()) && l.items.length > 1) {
-      l.bullet = true; l.items.shift(); const nf = l.items[0];
-      l.x0 = nf.x0; l.text = l.items.map(i => i.str).join('').replace(/^\s+/, '');
-    } else if (/^[•●▪◦■➢►•]\s+/.test(l.text)) { l.bulletInline = true; }
-    l.text = l.text.replace(/\s+/g, ' ').trim();
-    l.bold = l.items.filter(i => i.bold).length > l.items.length / 2;
-    l.italic = l.items.filter(i => i.italic).length > l.items.length / 2;
-  }
-  return lines.filter(l => l.text);
-}
-
-function linesToBlocks(lines, opts) {
-  const o = Object.assign({ gap: 0.95, align: 1.2 }, opts || {});
-  lines.sort((a, b) => a.top - b.top || a.x0 - b.x0);
-  const blocks = [];
-  for (const l of lines) {
-    let best = null;
-    for (const b of blocks) {
-      const last = b.lines[b.lines.length - 1];
-      const h = Math.max(l.h, last.h);
-      const vgap = l.top - last.bot;
-      if (vgap < -0.35 * h || vgap > o.gap * h) continue;
-      const ratio = l.h / last.h; if (ratio < 0.8 || ratio > 1.25) continue;
-      if (l.bold !== last.bold && l.text.length > 3 && last.text.length > 3) continue;
-      if (l.bullet || l.bulletInline) continue;
-      if (l.x1 < b.x0 || l.x0 > b.x1) continue;
-      const leftOk = Math.abs(l.x0 - b.x0) < o.align * h;
-      const centerOk = Math.abs((l.x0 + l.x1) / 2 - (b.x0 + b.x1) / 2) < o.align * h;
-      const rightOk = Math.abs(l.x1 - b.x1) < o.align * h;
-      if (!(leftOk || centerOk || rightOk)) continue;
-      if (!best || vgap < best.vgap) best = { b, vgap };
-    }
-    if (best) { const b = best.b; b.lines.push(l); b.x0 = Math.min(b.x0, l.x0); b.x1 = Math.max(b.x1, l.x1); b.y1 = Math.max(b.y1, l.bot); }
-    else blocks.push({ lines: [l], x0: l.x0, x1: l.x1, y0: l.top, y1: l.bot });
-  }
-  for (const b of blocks) {
-    const ls = b.lines;
-    b.size = median(ls.map(l => l.h));
-    b.bold = ls.filter(l => l.bold).length > ls.length / 2;
-    b.italic = ls.filter(l => l.italic).length > ls.length / 2;
-    let text = '';
-    ls.forEach((l, i) => {
-      if (i && /[-‐]$/.test(text) && /^\p{Ll}/u.test(l.text)) text = text.replace(/[-‐]$/, '') + l.text;
-      else text += (i ? ' ' : '') + l.text;
-    });
-    b.text = text;
-    b.pitch = ls.length > 1 ? (ls[ls.length - 1].base - ls[0].base) / (ls.length - 1) : b.size * 1.2;
-    if (ls.length > 1) {
-      const sd = a => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length); };
-      const L = sd(ls.map(l => l.x0)), C = sd(ls.map(l => (l.x0 + l.x1) / 2)), R = sd(ls.map(l => l.x1));
-      b.align = (C < L * 0.6 && C < R) ? 'center' : (R < L * 0.6 ? 'right' : 'left');
-    } else b.align = 'left';
-  }
-  return blocks;
-}
-
-async function pdfImageRects(page, vp, pdfjs) {
-  const ops = await page.getOperatorList();
-  const O = pdfjs.OPS, U = pdfjs.Util;
-  let ctm = [1, 0, 0, 1, 0, 0]; const stack = []; const rects = [];
-  for (let i = 0; i < ops.fnArray.length; i++) {
-    const fn = ops.fnArray[i], a = ops.argsArray[i];
-    if (fn === O.save) stack.push(ctm.slice());
-    else if (fn === O.restore) { if (stack.length) ctm = stack.pop(); }
-    else if (fn === O.transform) ctm = U.transform(ctm, a);
-    else if (fn === O.paintFormXObjectBegin) { stack.push(ctm.slice()); if (a && a[0]) ctm = U.transform(ctm, a[0]); }
-    else if (fn === O.paintFormXObjectEnd) { if (stack.length) ctm = stack.pop(); }
-    else if (fn === O.paintImageXObject || fn === O.paintInlineImageXObject || fn === O.paintImageXObjectRepeat) {
-      const m = U.transform(vp.transform, ctm);
-      const pts = [[0, 0], [1, 0], [0, 1], [1, 1]].map(p => U.applyTransform(p, m));
-      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-      const r = { x0: clamp(Math.min(...xs), 0, vp.width), y0: clamp(Math.min(...ys), 0, vp.height), x1: clamp(Math.max(...xs), 0, vp.width), y1: clamp(Math.max(...ys), 0, vp.height) };
-      if (r.x1 - r.x0 > 60 && r.y1 - r.y0 > 40) rects.push(r);
-    }
-  }
-  const out = [];
-  rects.sort((a, b) => (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0));
-  for (const r of rects) { if (!out.some(o => interArea(o, r) > 0.85 * (r.x1 - r.x0) * (r.y1 - r.y0))) out.push(r); }
-  return out.slice(0, 12);
-}
-
-function binarize(c, mode) {
-  const w = c.width, h = c.height;
-  const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-  const lum = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) lum[i] = d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11;
-  const W1 = w + 1, I = new Float64Array(W1 * (h + 1));
-  for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += lum[y * w + x]; I[(y + 1) * W1 + x + 1] = I[y * W1 + x + 1] + row; } }
-  const r = Math.max(12, Math.round(Math.max(w, h) / 55)), K = 22;
-  const out = makeCanvas(w, h), octx = out.getContext('2d'), img = octx.createImageData(w, h), o = img.data;
-  for (let y = 0; y < h; y++) {
-    const y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1);
-    for (let x = 0; x < w; x++) {
-      const x0 = Math.max(0, x - r), x1 = Math.min(w, x + r + 1);
-      const mean = (I[y1 * W1 + x1] - I[y0 * W1 + x1] - I[y1 * W1 + x0] + I[y0 * W1 + x0]) / ((y1 - y0) * (x1 - x0));
-      const v = lum[y * w + x];
-      const ink = mode === 'light' ? v > mean + K : v < mean - K;
-      const j = (y * w + x) * 4; o[j] = o[j + 1] = o[j + 2] = ink ? 0 : 255; o[j + 3] = 255;
-    }
-  }
-  octx.putImageData(img, 0, 0);
-  return out;
-}
-function lumStats(c) {
-  const w = c.width, h = c.height, d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-  let s = 0, s2 = 0, n = 0; const step = Math.max(1, Math.floor(Math.sqrt(w * h / 20000))) * 4;
-  for (let i = 0; i < d.length; i += step * 4) { const v = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; s += v; s2 += v * v; n++; }
-  const m = s / n; return { mean: m, std: Math.sqrt(Math.max(0, s2 / n - m * m)) };
-}
-
-async function ocrRegion(src, r, psm, onOcrLoad) {
-  const w = r.x1 - r.x0, h = r.y1 - r.y0;
-  const long = Math.max(w, h);
-  const k = long < 1300 ? Math.min(2.2, 1600 / long) : 1;
-  const c = makeCanvas(w * k, h * k); const ctx = c.getContext('2d', { willReadFrequently: true });
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(src, r.x0, r.y0, w, h, 0, 0, c.width, c.height);
-  const st = lumStats(c);
-  const modes = ['dark']; if (st.std > 30 || st.mean < 170) modes.push('light');
-  let raw = [];
-  const cd = ctx.getImageData(0, 0, c.width, c.height).data;
-  for (const m of modes) {
-    const bin = binarize(c, m);
-    const bd = bin.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, bin.width, bin.height).data;
-    let got = await ocrCanvas(bin, psm, onOcrLoad);
-    freeCanvas(bin);
-    got = got.filter(l => {
-      const bb = l.bbox, W = c.width; let inkS = 0, inkN = 0; const all = [];
-      for (let y = Math.max(0, bb.y0); y < Math.min(c.height, bb.y1); y += 2) for (let x = Math.max(0, bb.x0); x < Math.min(W, bb.x1); x += 2) {
-        const i = (y * W + x) * 4; const v = cd[i] * 0.3 + cd[i + 1] * 0.59 + cd[i + 2] * 0.11; all.push(v);
-        if (bd[i] === 0) { inkS += v; inkN++; }
-      }
-      if (!inkN || !all.length) return false;
-      const med = median(all), ink = inkS / inkN;
-      return m === 'light' ? ink - med > 35 : med - ink > 35;
-    });
-    got.forEach(l => {
-      l.mode = m;
-      const ws = (l.words || []).filter(wd => wd.confidence > 40 && /[\p{L}\p{N}]/u.test(wd.text));
-      if (ws.length) {
-        l.text = ws.map(wd => wd.text).join(' ');
-        l.bbox = { x0: Math.min(...ws.map(wd => wd.bbox.x0)), y0: Math.min(...ws.map(wd => wd.bbox.y0)), x1: Math.max(...ws.map(wd => wd.bbox.x1)), y1: Math.max(...ws.map(wd => wd.bbox.y1)) };
-        l.words = ws;
-      }
-    });
-    raw = raw.concat(got);
-  }
-  const area = b => Math.max(1, (b.x1 - b.x0) * (b.y1 - b.y0));
-  const score = l => (l.confidence / 100) * ((l.text || '').replace(/[^\p{L}\p{N}]/gu, '').length);
-  raw = raw.filter(l => l.confidence >= 58);
-  raw.sort((a, b) => score(b) - score(a));
-  const kept = [];
-  for (const l of raw) {
-    if (kept.some(k => interArea(k.bbox, l.bbox) > 0.35 * Math.min(area(k.bbox), area(l.bbox)))) continue;
-    kept.push(l);
-  }
-  raw = kept;
-  freeCanvas(c);
-  const lines = [];
-  for (const l of raw) {
-    const text = (l.text || '').replace(/(^|\s)[|¦!lI1]{1,2}(?=\s|$)/g, ' ').replace(/[|¦]/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!text) continue;
-    const letters = (text.match(/\p{L}/gu) || []).length;
-    if (letters < 2) continue;
-    if (l.confidence < 58) continue;
-    if ((text.match(/[^\p{L}\p{N}\s.,:;!?()\-–%'"’/+&=°€$₂²³]/gu) || []).length > text.length * 0.2) continue;
-    const bb = l.bbox;
-    const x0 = r.x0 + bb.x0 / k, x1 = r.x0 + bb.x1 / k, y0 = r.y0 + bb.y0 / k, y1 = r.y0 + bb.y1 / k;
-    const hh = y1 - y0; if (hh < 7) continue;
-    const words = (l.words || []).filter(wd => wd.confidence > 30);
-    const base = r.y0 + (words.length ? median(words.map(wd => wd.baseline ? (wd.baseline.y0 + wd.baseline.y1) / 2 : wd.bbox.y1)) : bb.y1 - (bb.y1 - bb.y0) * 0.2) / k;
-    lines.push({ x0, x1, top: y0, bot: y1, base: Math.min(y1, Math.max(y0 + hh * 0.5, base)), h: hh * 0.92, text, ocr: true, region: r, conf: l.confidence, mode: l.mode });
-  }
-  return lines;
-}
-
-function analyzeBlock(ctx, b, W, H) {
-  const pad = Math.max(3, Math.round(b.size * 0.3));
-  const R = Math.max(6, Math.round(b.size * 0.6));
-  const padX = b.ocr ? Math.ceil(b.size * 0.45) + 2 : pad;
-  const X0 = clamp(Math.floor(b.x0 - padX - R), 0, W - 1), Y0 = clamp(Math.floor(b.y0 - pad - R), 0, H - 1);
-  const X1 = clamp(Math.ceil(b.x1 + padX + R), X0 + 1, W), Y1 = clamp(Math.ceil(b.y1 + pad + R), Y0 + 1, H);
-  const w = X1 - X0, h = Y1 - Y0;
-  const d = ctx.getImageData(X0, Y0, w, h).data;
-  const ring = [];
-  const ix0 = b.x0 - X0 - 1, ix1 = b.x1 - X0 + 1, iy0 = b.y0 - Y0 - 1, iy1 = b.y1 - Y0 + 1;
-  const step = Math.max(1, Math.round(Math.sqrt(w * h / 30000)));
-  for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) {
-    if (x >= ix0 && x <= ix1 && y >= iy0 && y <= iy1) continue;
-    if (x < ix0 - pad - 3 || x > ix1 + pad + 3 || y < iy0 - pad - 3 || y > iy1 + pad + 3) continue;
-    if (b.region && (x + X0 < b.region.x0 || x + X0 >= b.region.x1 || y + Y0 < b.region.y0 || y + Y0 >= b.region.y1)) continue;
-    const i = (y * w + x) * 4; ring.push([d[i], d[i + 1], d[i + 2]]);
-  }
-  if (!ring.length) ring.push([255, 255, 255]);
-  const bins = new Map();
-  for (const p of ring) { const key = (p[0] >> 4) << 8 | (p[1] >> 4) << 4 | (p[2] >> 4); const e = bins.get(key); if (e) { e.n++; e.s[0] += p[0]; e.s[1] += p[1]; e.s[2] += p[2]; } else bins.set(key, { n: 1, s: [p[0], p[1], p[2]] }); }
-  const top = Array.from(bins.values()).sort((a, b2) => b2.n - a.n);
-  const t1 = top[0], t2 = top[1] || { n: 0 };
-  const c1 = t1.s.map(v => v / t1.n), c2 = t2.n ? t2.s.map(v => v / t2.n) : c1;
-  const share1 = ring.filter(p => dist(p, c1) < 14).length / ring.length;
-  const share12 = ring.filter(p => dist(p, c1) < 14 || dist(p, c2) < 14).length / ring.length;
-  let bg = c1, bgVar;
-  if (share1 > 0.5 && share12 > 0.88) bgVar = 0;
-  else { bg = [0, 1, 2].map(k => median(ring.map(p => p[k]))); bgVar = Math.max(10, ring.reduce((a, p) => a + Math.min(120, dist(p, bg)), 0) / ring.length); }
-  b.bg = bg; b.bgVar = bgVar;
-  const lum = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) lum[i] = d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11;
-  const W1 = w + 1, I = new Float64Array(W1 * (h + 1));
-  for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += lum[y * w + x]; I[(y + 1) * W1 + x + 1] = I[y * W1 + x + 1] + row; } }
-  const K = bgVar < 10 ? 30 : 12;
-  const light = new Uint8Array(w * h), dark = new Uint8Array(w * h);
-  let inL = 0, inD = 0, outL = 0, outD = 0, nIn = 0, nOut = 0;
-  for (let y = 0; y < h; y++) {
-    const ya = Math.max(0, y - R), yb = Math.min(h, y + R + 1);
-    for (let x = 0; x < w; x++) {
-      const xa = Math.max(0, x - R), xb = Math.min(w, x + R + 1);
-      const mean = (I[yb * W1 + xb] - I[ya * W1 + xb] - I[yb * W1 + xa] + I[ya * W1 + xa]) / ((yb - ya) * (xb - xa));
-      const v = lum[y * w + x], i = y * w + x;
-      const isIn = x >= ix0 && x <= ix1 && y >= iy0 && y <= iy1;
-      if (v > mean + K) { light[i] = 1; isIn ? inL++ : outL++; }
-      else if (v < mean - K) { dark[i] = 1; isIn ? inD++ : outD++; }
-      isIn ? nIn++ : nOut++;
-    }
-  }
-  let mode = b.mode;
-  if (!mode) {
-    const rl = []; for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) { if (x >= ix0 && x <= ix1 && y >= iy0 && y <= iy1) continue; rl.push(lum[y * w + x]); }
-    rl.sort((p, q) => p - q);
-    const lo = rl[Math.floor(rl.length * 0.03)] || 0, hi = rl[Math.floor(rl.length * 0.97)] || 255;
-    let nL = 0, nD = 0;
-    for (let y = Math.max(0, Math.floor(iy0)); y < Math.min(h, Math.ceil(iy1)); y++) for (let x = Math.max(0, Math.floor(ix0)); x < Math.min(w, Math.ceil(ix1)); x++) {
-      const v = lum[y * w + x]; if (v > hi + 8) nL++; else if (v < lo - 8) nD++;
-    }
-    if (nL === nD) { const sL = inL / Math.max(1, nIn) - outL / Math.max(1, nOut), sD = inD / Math.max(1, nIn) - outD / Math.max(1, nOut); mode = sL > sD ? 'light' : 'dark'; }
-    else mode = nL > nD ? 'light' : 'dark';
-  }
-  const mask = mode === 'light' ? light : dark;
-  if (bgVar < 10) for (let i = 0; i < w * h; i++) mask[i] = dist([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]], bg) > 50 ? 1 : 0;
-  b._uniformRefine = bgVar < 10;
-  const cand = [];
-  for (let y = Math.max(0, Math.floor(iy0)); y < Math.min(h, Math.ceil(iy1)); y++) for (let x = Math.max(0, Math.floor(ix0)); x < Math.min(w, Math.ceil(ix1)); x++) {
-    const i = y * w + x; if (!mask[i]) continue;
-    cand.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2], Math.abs(lum[i] - (bg[0] * 0.3 + bg[1] * 0.59 + bg[2] * 0.11))]);
-  }
-  let fg;
-  if (cand.length > 8) {
-    cand.sort((p, q) => q[3] - p[3]);
-    const top = cand.slice(0, Math.max(4, Math.round(cand.length * 0.4)));
-    fg = [0, 1, 2].map(k => top.reduce((a, p) => a + p[k], 0) / top.length);
-  } else { const l = bg[0] * 0.3 + bg[1] * 0.59 + bg[2] * 0.11; fg = l > 140 ? [20, 20, 20] : [245, 245, 245]; }
-  b.fg = fg;
-  if (b._uniformRefine) {
-    const lim = Math.max(90, 0.45 * dist(fg, bg));
-    for (let i = 0; i < w * h; i++) if (mask[i] && dist([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]], fg) > lim) mask[i] = 0;
-  }
-  b.ink = cand.length / Math.max(1, (ix1 - ix0) * (iy1 - iy0));
-  if (b.ocr && b.bold === undefined) b.bold = b.ink > 0.22;
-  b._m = { X0, Y0, w, h, mask };
-}
-
-function eraseBlock(ctx, b, W, H) {
-  const pad = Math.ceil(b.size * (b.ocr ? 0.14 : 0.16)) + 2, padX = b.ocr ? Math.ceil(b.size * 0.45) + 2 : pad;
-  const { X0, Y0, w, h, mask } = b._m;
-  const uniform = b.bgVar < 10;
-  const img = ctx.getImageData(X0, Y0, w, h), d = img.data;
-  const sm = b.ocr ? 3 : 2;
-  const sx = b.ocr && !uniform ? padX * 0.5 : sm;
-  let bx0 = Math.floor(b.x0 - X0 - sx), bx1 = Math.ceil(b.x1 - X0 + sx), by0 = Math.floor(b.y0 - Y0 - sm), by1 = Math.ceil(b.y1 - Y0 + sm);
-  if (b.region) {
-    bx0 = Math.max(bx0, Math.ceil(b.region.x0 - X0)); bx1 = Math.min(bx1, Math.floor(b.region.x1 - X0));
-    by0 = Math.max(by0, Math.ceil(b.region.y0 - Y0)); by1 = Math.min(by1, Math.floor(b.region.y1 - Y0));
-  }
-  const rr = Math.max(2, Math.round(b.size * (b.ocr && !uniform ? 0.24 : 0.12)));
-  const m = new Uint8Array(w * h);
-  for (let y = Math.max(0, by0); y < Math.min(h, by1); y++) for (let x = Math.max(0, bx0); x < Math.min(w, bx1); x++) {
-    if (!mask[y * w + x]) continue;
-    for (let dy = -rr; dy <= rr; dy++) { const yy = y + dy; if (yy < 0 || yy >= h) continue;
-      for (let dx = -rr; dx <= rr; dx++) { const xx = x + dx; if (xx >= 0 && xx < w) m[yy * w + xx] = 1; } }
-  }
-  if (b.region) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    if (x + X0 < b.region.x0 || x + X0 >= b.region.x1 || y + Y0 < b.region.y0 || y + Y0 >= b.region.y1) m[y * w + x] = 0;
-  }
-  if (uniform) {
-    for (let i = 0; i < w * h; i++) if (m[i]) { d[i * 4] = b.bg[0]; d[i * 4 + 1] = b.bg[1]; d[i * 4 + 2] = b.bg[2]; }
-    ctx.putImageData(img, X0, Y0); return;
-  }
-  const far = new Uint8Array(w * h); const r2 = rr + 1;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    if (!m[y * w + x]) continue;
-    for (let dy = -r2; dy <= r2; dy += 1) { const yy = y + dy; if (yy < 0 || yy >= h) continue;
-      for (let dx = -r2; dx <= r2; dx += 1) { const xx = x + dx; if (xx >= 0 && xx < w) far[yy * w + xx] = 1; } }
-  }
-  let lw = w, lh = h;
-  let C = new Float32Array(w * h * 3), Wt = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) if (!far[i]) { C[i * 3] = d[i * 4]; C[i * 3 + 1] = d[i * 4 + 1]; C[i * 3 + 2] = d[i * 4 + 2]; Wt[i] = 1; }
-  const levels = [{ C, Wt, w: lw, h: lh }];
-  while (lw > 2 || lh > 2) {
-    const nw = Math.max(1, Math.ceil(lw / 2)), nh = Math.max(1, Math.ceil(lh / 2));
-    const NC = new Float32Array(nw * nh * 3), NW = new Float32Array(nw * nh);
-    for (let y = 0; y < lh; y++) for (let x = 0; x < lw; x++) {
-      const i = y * lw + x, wt = Wt[i]; if (!wt) continue;
-      const j = (y >> 1) * nw + (x >> 1);
-      NW[j] += wt; NC[j * 3] += C[i * 3] * wt; NC[j * 3 + 1] += C[i * 3 + 1] * wt; NC[j * 3 + 2] += C[i * 3 + 2] * wt;
-    }
-    for (let j = 0; j < nw * nh; j++) if (NW[j]) { NC[j * 3] /= NW[j]; NC[j * 3 + 1] /= NW[j]; NC[j * 3 + 2] /= NW[j]; NW[j] = Math.min(1, NW[j]); }
-    C = NC; Wt = NW; lw = nw; lh = nh; levels.push({ C, Wt, w: lw, h: lh });
-    if (levels.length > 14) break;
-  }
-  for (let L = levels.length - 2; L >= 0; L--) {
-    const cur = levels[L], up = levels[L + 1];
-    for (let y = 0; y < cur.h; y++) for (let x = 0; x < cur.w; x++) {
-      const i = y * cur.w + x; if (cur.Wt[i] >= 1) continue;
-      const fx = Math.min(up.w - 1, Math.max(0, (x - 0.5) / 2)), fy = Math.min(up.h - 1, Math.max(0, (y - 0.5) / 2));
-      const x0 = Math.floor(fx), y0 = Math.floor(fy), x1 = Math.min(up.w - 1, x0 + 1), y1 = Math.min(up.h - 1, y0 + 1), tx = fx - x0, ty = fy - y0;
-      const wt = cur.Wt[i];
-      for (let k = 0; k < 3; k++) {
-        const v = (up.C[(y0 * up.w + x0) * 3 + k] * (1 - tx) + up.C[(y0 * up.w + x1) * 3 + k] * tx) * (1 - ty)
-                + (up.C[(y1 * up.w + x0) * 3 + k] * (1 - tx) + up.C[(y1 * up.w + x1) * 3 + k] * tx) * ty;
-        cur.C[i * 3 + k] = cur.C[i * 3 + k] * wt + v * (1 - wt);
-      }
-      cur.Wt[i] = 1;
-    }
-  }
-  const F = levels[0].C;
-  let ss = 0, s2 = 0, nn = 0;
-  for (let i = 0; i < w * h; i += 3) if (!far[i]) { const l = d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11; ss += l; s2 += l * l; nn++; }
-  const grainBase = nn ? Math.sqrt(Math.max(0, s2 / nn - (ss / nn) ** 2)) : 0;
-  const grain = Math.min(14, grainBase * 0.18);
-  for (let i = 0; i < w * h; i++) {
-    if (!m[i]) continue;
-    const n = grain ? (Math.random() + Math.random() + Math.random() - 1.5) * grain : 0;
-    d[i * 4] = clamp(F[i * 3] + n, 0, 255); d[i * 4 + 1] = clamp(F[i * 3 + 1] + n, 0, 255); d[i * 4 + 2] = clamp(F[i * 3 + 2] + n, 0, 255);
-  }
-  ctx.putImageData(img, X0, Y0);
-}
-
-function wrapText(ctx, text, maxW) {
-  const words = text.split(/\s+/).filter(Boolean); const lines = []; let cur = '';
-  for (let w of words) {
-    const test = cur ? cur + ' ' + w : w;
-    if (ctx.measureText(test).width <= maxW || !cur) {
-      if (!cur && ctx.measureText(w).width > maxW) {
-        let part = '';
-        for (const ch of w) { if (ctx.measureText(part + ch).width > maxW && part) { lines.push(part); part = ch; } else part += ch; }
-        cur = part; continue;
-      }
-      cur = test;
-    } else { lines.push(cur); cur = w; }
-  }
-  if (cur) lines.push(cur);
-  return lines;
-}
-
-// МАЛЮВАННЯ ТЕКСТУ ЗІ СТРОГИМИ МЕЖАМИ
-function drawBlock(ctx, b, text, W, H) {
-  const weight = b.bold ? '700' : '400', style = b.italic ? 'italic ' : '';
-  const origW = b.x1 - b.x0, origH = b.y1 - b.y0;
-  const limitR = b.region ? b.region.x1 - 4 : W - Math.max(12, W * 0.03);
-  const limitL = b.region ? b.region.x0 + 4 : Math.max(12, W * 0.03);
-  
-  // Аналізуємо фон. Якщо b.bgVar < 15 - це суцільний колір, якщо більше - це фото/деталі.
-  const isSolidBg = b.bgVar < 15;
-  const imageLimitB = b.region ? b.region.y1 - 4 : H - 4;
-  
-  let maxW = origW;
-  if (b.lines.length === 1) {
-    // Якщо фон суцільний, дозволяємо розширюватися сильніше. Якщо деталі - жорстко обмежуємо.
-    const grow = b.ocr ? (isSolidBg ? 1.8 : 1.05) : 1.35;
-    if (b.align === 'center') maxW = Math.min(origW * grow, 2 * Math.min((b.x0 + b.x1) / 2 - limitL, limitR - (b.x0 + b.x1) / 2));
-    else maxW = Math.min(origW * grow, limitR - b.x0);
-    maxW = Math.max(maxW, origW);
-  }
-  
-  let allowB = imageLimitB;
-  if (b.ocr) {
-    // Якщо фото/деталі - суворо обмежуємо висоту (оригінальна + зовсім трохи).
-    // Якщо суцільний фон - дозволяємо розширюватися вниз значно більше.
-    const allowedExtraY = isSolidBg ? Math.max(origH * 1.5, 40) : Math.max(origH * 0.1, 4);
-    allowB = Math.min(imageLimitB, b.y1 + allowedExtraY);
-  }
-  
-  let size = b.size * (b.ocr && !isSolidBg ? 0.85 : 0.95), lines;
-  let pitchK = clamp(b.pitch / b.size, 1.05, 1.6);
-  const minSize = 4;
-  let firstBase = 0;
-
-  for (let i = 0; i < 60; i++) {
-    ctx.font = `${style}${weight} ${size}px ${FONT}`;
-    lines = wrapText(ctx, text, maxW);
-    
-    firstBase = b.lines[0].base;
-    let bottom = firstBase + (lines.length - 1) * size * pitchK + size * 0.25;
-    
-    // Зсув вгору, якщо вилазить за дозволені межі
-    if (bottom > allowB) {
-      const shift = bottom - allowB;
-      const limitT = b.region ? b.region.y0 + 4 : 4;
-      let top = firstBase - size;
-      
-      // Для тексту на фото зсув вгору теж обмежуємо, щоб не вилізти за межі "стертого" фону
-      const maxShift = isSolidBg ? 9999 : (origH * 0.15 + 4);
-      const actualShift = Math.min(shift, maxShift);
-
-      if (top - actualShift >= limitT) {
-        firstBase -= actualShift;
-        bottom -= actualShift;
-      }
-    }
-    
-    // Якщо помістився або шрифт вже крихітний - зупиняємось
-    if (bottom <= allowB || size <= minSize) break;
-    size *= 0.92; // Зменшуємо шрифт (швидше ніж раніше)
-  }
-
-  ctx.fillStyle = rgb(b.fg); ctx.textBaseline = 'alphabetic';
-  ctx.textAlign = b.align;
-  const x = b.align === 'center' ? (b.x0 + b.x1) / 2 : b.align === 'right' ? b.x1 : b.x0;
-  
-  let maxLineW = 0;
-  lines.forEach((ln, i) => { ctx.fillText(ln, x, firstBase + i * size * pitchK); maxLineW = Math.max(maxLineW, ctx.measureText(ln).width); });
-  const bx0 = b.align === 'center' ? x - maxLineW / 2 : b.align === 'right' ? x - maxLineW : x;
-  return { x0: Math.min(b.x0, bx0), y0: b.y0, x1: Math.max(b.x1, bx0 + maxLineW), y1: Math.max(b.y1, firstBase + (lines.length - 1) * size * pitchK + size * 0.25) };
-}
-  
-async function translatePageCanvas(src, blocks, opts) {
-  const W = src.width, H = src.height;
-  const ctx = src.getContext('2d', { willReadFrequently: true });
-  blocks = blocks.filter(b => LETTER.test(b.text) && b.text.length > 1);
-  const out = { blocks: [] };
-  if (!blocks.length) return out;
-  blocks.forEach(b => analyzeBlock(ctx, b, W, H));
-  blocks = blocks.filter(b => {
-    if (!b.ocr) return true;
-    const letters = (b.text.match(/\p{L}/gu) || []).length;
-    const conf = Math.min(...b.lines.map(l => l.conf || 0));
-    const longWord = /\p{L}{4,}/u.test(b.text);
-    if (b.bgVar > 0) return letters >= 8 && longWord && conf >= 80;
-    return conf >= 65 && (longWord || letters >= 2 && conf >= 85);
-  });
-  if (!blocks.length) return out;
-  const context = ((opts.context ? opts.context + '\n' : '') + blocks.map(b => b.text).join('\n')).slice(-3800);
-  if (opts.onStage) opts.onStage('translate');
-  const tr = await translateTexts(blocks.map(b => b.text), context);
-  if (opts.onStage) opts.onStage('paint');
-  const todo = blocks.map((b, i) => ({ b, t: (tr[i] || '').trim() })).filter(x => x.t && x.t.replace(/\s/g, '') !== x.b.text.replace(/\s/g, ''));
-  todo.forEach(x => eraseBlock(ctx, x.b, W, H));
-  blocks.forEach(b => { b._m = null; });
-  todo.forEach(x => {
-    const box = drawBlock(ctx, x.b, x.t, W, H);
-    out.blocks.push({ x0: +(box.x0 / W).toFixed(4), y0: +(box.y0 / H).toFixed(4), x1: +(box.x1 / W).toFixed(4), y1: +(box.y1 / H).toFixed(4), sv: x.b.text, uk: x.t });
-  });
-  return out;
-}
-
-async function ocrBlocksFor(canvas, regions, avoid, onOcrLoad) {
-  let lines = [];
-  for (const r of regions) {
-    const got = await ocrRegion(canvas, r, 11, onOcrLoad);
-    lines = lines.concat(got);
-  }
-  lines = lines.filter(l => !avoid.some(a => interArea(a, l.top !== undefined ? { x0: l.x0, x1: l.x1, y0: l.top, y1: l.bot } : l) > 0.3 * (l.x1 - l.x0) * (l.bot - l.top)));
-  const blocks = linesToBlocks(lines, { gap: 0.7, align: 0.9 });
-  blocks.forEach(b => { b.ocr = true; b.region = b.lines[0].region; b.bold = undefined; b.mode = b.lines[0].mode; });
-  return blocks;
-}
-
-async function processPdf(buf, ui) {
-  const pdfjs = await getPdfjs();
-  const pdf = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, useSystemFonts: true }).promise;
-  const n = pdf.numPages; const pages = new Array(n);
-  ui.total(n);
-  const pending = [];
-  for (let i = 1; i <= n; i++) {
-    if (ui.cancelled()) throw new Error('cancelled');
-    ui.stage(i, 'read');
-    const page = await pdf.getPage(i);
-    const vp1 = page.getViewport({ scale: 1 });
-    const scale = clamp(TARGET_LONG / Math.max(vp1.width, vp1.height), 1, 4);
-    const vp = page.getViewport({ scale });
-    const canvas = makeCanvas(vp.width, vp.height);
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    await page.render({ canvasContext: ctx, viewport: vp }).promise;
-    const tc = await page.getTextContent();
-    const lines = itemsToLines(pdfTextItems(tc, vp, pdfjs, page));
-    const vblocks = linesToBlocks(lines);
-    let regions = [];
-    try { regions = await pdfImageRects(page, vp, pdfjs); } catch (e) { regions = []; }
-    let oblocks = [];
-    if (regions.length) {
-      ui.stage(i, 'ocr');
-      oblocks = await ocrBlocksFor(canvas, regions, vblocks.map(b => ({ x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 })), p => ui.ocrLoad(p));
-    }
-    page.cleanup();
-    const svBlob = await canvasToBlob(canvas, 'image/jpeg', 0.8);
-    const blocks = vblocks.concat(oblocks);
-    const job = (async () => {
-      const res = await translatePageCanvas(canvas, blocks, { onStage: s => ui.stage(i, s) });
-      const ukBlob = res.blocks.length ? await canvasToBlob(canvas, 'image/jpeg', 0.86) : svBlob;
-      pages[i - 1] = { w: canvas.width, h: canvas.height, ukBlob, svBlob, blocks: res.blocks };
-      freeCanvas(canvas); ui.done(i);
-    })();
-    pending.push(job);
-    if (pending.length >= 3) await pending.shift();
-  }
-  await Promise.all(pending);
-  pdf.destroy();
-  return pages;
-}
-
-async function loadImage(blob) {
-  const url = URL.createObjectURL(blob);
-  try {
-    const img = new Image(); img.decoding = 'async'; img.src = url; await img.decode(); return img;
-  } finally { setTimeout(() => URL.revokeObjectURL(url), 2000); }
-}
-let CLOUD_OFF = false;
-async function cloudLines(canvas) {
-  if (CLOUD_OFF) return null;
-  try {
-    let s = 1, blob = null;
-    for (let t = 0; t < 4; t++) {
-      const c = makeCanvas(canvas.width * s, canvas.height * s), x = c.getContext('2d');
-      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(canvas, 0, 0, c.width, c.height);
-      blob = await canvasToBlob(c, 'image/jpeg', t ? 0.7 : 0.85); freeCanvas(c);
-      if (blob.size < 900e3) break; s *= 0.75;
-    }
-    if (!blob || blob.size > 3.2e6) return null;
-    const b64 = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
-    const r = await fetch('/api/ocr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: b64 }) });
-    if (r.status === 404 || r.status === 405 || r.status === 503) { if (r.status !== 503 || (await r.json().catch(() => ({}))).error === 'no_ocr') CLOUD_OFF = true; return null; }
-    if (!r.ok) return null;
-    const j = await r.json();
-    return (j.lines || []).map(l => ({ ...l, x0: l.x0 / s, x1: l.x1 / s, y0: l.y0 / s, y1: l.y1 / s }));
-  } catch (e) { console.warn('cloud ocr', e); return null; }
-}
-// deg: 0 — обычный текст; 90/-90 — строки, которые станут обычными после поворота холста на deg
-function cloudToBlocks(cl, W, H, deg) {
-  const want = deg === 0 ? 0 : -deg;
-  const region = deg === 0 ? { x0: 0, y0: 0, x1: W, y1: H } : { x0: 0, y0: 0, x1: H, y1: W };
-  const lines = [];
-  for (const l of cl) {
-    if ((l.angle || 0) !== want) continue;
-    const text = String(l.text || '').replace(/\s+/g, ' ').trim();
-    if (!text || (text.match(/\p{L}/gu) || []).length < 2) continue;
-    let x0 = l.x0, x1 = l.x1, y0 = l.y0, y1 = l.y1;
-    if (deg === 90) { x0 = H - l.y1; x1 = H - l.y0; y0 = l.x0; y1 = l.x1; }
-    else if (deg === -90) { x0 = l.y0; x1 = l.y1; y0 = W - l.x1; y1 = W - l.x0; }
-    const hh = y1 - y0; if (hh < 7) continue;
-    lines.push({ x0, x1, top: y0, bot: y1, base: y1 - hh * 0.2, h: hh * 0.92, text, ocr: true, region, conf: l.conf == null ? 90 : l.conf });
-  }
-  const blocks = linesToBlocks(lines, { gap: 0.7, align: 0.9 });
-  blocks.forEach(b => { b.ocr = true; b.region = b.lines[0].region; b.bold = undefined; b.mode = undefined; });
-  return blocks;
-}
-async function processImageBlob(blob, ui, i, keepSize, context) {
-  const img = await loadImage(blob);
-  let w = img.naturalWidth, h = img.naturalHeight;
-  const k = keepSize ? clamp(1500 / Math.max(w, h), 0.6, 2) : Math.min(1, 2400 / Math.max(w, h));
-  const canvas = makeCanvas(w * k, h * k); const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  if (ui) ui.stage(i, 'ocr');
-  const cl = await cloudLines(canvas);
-  if (cl) {
-    const svBlob0 = keepSize ? null : await canvasToBlob(canvas, 'image/jpeg', 0.8);
-    const W = canvas.width, H = canvas.height, opts = { onStage: s => ui && ui.stage(i, s), context };
-    let res0 = await translatePageCanvas(canvas, cloudToBlocks(cl, W, H, 0), opts);
-    if (keepSize) for (const deg of [90, -90]) {
-      const bl = cloudToBlocks(cl, W, H, deg); if (!bl.length) continue;
-      const r = rotateCanvas(canvas, deg);
-      const r2 = await translatePageCanvas(r, bl, opts);
-      if (r2.blocks.length) {
-        const back = rotateCanvas(r, -deg), cx = canvas.getContext('2d');
-        cx.clearRect(0, 0, W, H); cx.drawImage(back, 0, 0, W, H); freeCanvas(back);
-        res0 = { blocks: res0.blocks.concat(r2.blocks) };
-      }
-      freeCanvas(r);
-    }
-    return { canvas, svBlob: svBlob0, res: res0 };
-  }
-  const full = c => [{ x0: 0, y0: 0, x1: c.width, y1: c.height }];
-  const orig = keepSize ? makeCanvas(canvas.width, canvas.height) : null;
-  if (orig) orig.getContext('2d').drawImage(canvas, 0, 0);
-  const blocks = await ocrBlocksFor(canvas, full(canvas), [], p => ui && ui.ocrLoad(p));
-  const svBlob = keepSize ? null : await canvasToBlob(canvas, 'image/jpeg', 0.8);
-  let res = await translatePageCanvas(canvas, blocks, { onStage: s => ui && ui.stage(i, s), context });
-  if (orig) {
-    // текст на схемах часто повернутий на 90° — пробуємо обидва напрямки, якщо горизонтального тексту майже нема
-    if (res.blocks.length < 2 && imageStats(canvas).white > 0.3) {
-      const score = bl => bl.reduce((a, b) => a + (b.text.match(/\p{L}/gu) || []).length, 0);
-      let best = null;
-      for (const deg of [90, -90]) {
-        const r = rotateCanvas(orig, deg);
-        const bl = await ocrBlocksFor(r, full(r), [], null);
-        const sc = score(bl);
-        if (!best || sc > best.sc) { if (best) freeCanvas(best.r); best = { r, bl, sc, deg }; } else freeCanvas(r);
-      }
-      if (best && best.sc >= 12) {
-        const r2 = await translatePageCanvas(best.r, best.bl, { onStage: s => ui && ui.stage(i, s), context });
-        if (r2.blocks.length > res.blocks.length) {
-          const back = rotateCanvas(best.r, -best.deg);
-          const cx = canvas.getContext('2d'); cx.clearRect(0, 0, canvas.width, canvas.height); cx.drawImage(back, 0, 0, canvas.width, canvas.height);
-          freeCanvas(back); res = { blocks: r2.blocks.map(b => ({ ...b })) };
-        }
-      }
-      if (best) freeCanvas(best.r);
-    }
-    freeCanvas(orig);
-  }
-  return { canvas, svBlob, res };
-}
-async function processImage(file, ui) {
-  ui.total(1); ui.stage(1, 'read');
-  const { canvas, svBlob, res } = await processImageBlob(file, ui, 1, false);
-  const ukBlob = res.blocks.length ? await canvasToBlob(canvas, 'image/jpeg', 0.88) : svBlob;
-  const page = { w: canvas.width, h: canvas.height, ukBlob, svBlob, blocks: res.blocks };
-  freeCanvas(canvas); ui.done(1);
-  return [page];
-}
-
-const OFFICE = {
-  pptx: { parts: /^ppt\/(slides\/slide\d+|diagrams\/(data|drawing)\d+|charts\/chart\d+|notesSlides\/notesSlide\d+)\.xml$/, ns: 'http://schemas.openxmlformats.org/drawingml/2006/main', p: 'p', r: 'r', t: 't', br: 'br', rPr: 'rPr', media: /^ppt\/media\/[^/]+\.(png|jpe?g)$/i },
-  docx: { parts: /^word\/(document|header\d+|footer\d+|footnotes|endnotes)\.xml$/, ns: 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', p: 'p', r: 'r', t: 't', br: 'br', rPr: 'rPr', media: /^word\/media\/[^/]+\.(png|jpe?g)$/i }
-};
-const escXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-function officeParagraphs(doc, cfg) {
-  const ps = Array.from(doc.getElementsByTagNameNS(cfg.ns, cfg.p));
-  const out = [];
-  for (const p of ps) {
-    const runs = Array.from(p.getElementsByTagNameNS(cfg.ns, cfg.r)).filter(r => {
-      let a = r.parentNode; while (a && a !== p) { if (a.localName === cfg.p) return false; a = a.parentNode; } return true;
-    });
-    const parts = runs.map(r => { const ts = Array.from(r.getElementsByTagNameNS(cfg.ns, cfg.t)); return { r, ts, text: ts.map(t => t.textContent).join('') }; }).filter(x => x.ts.length);
-    const full = parts.map(x => x.text).join('');
-    if (!LETTER.test(full) || full.trim().length < 2) continue;
-    out.push({ p, parts, full });
-  }
-  return out;
-}
-function mergeLabelParagraphs(pars) {
-  const bodyOf = n => { while (n && n.localName !== 'txBody') n = n.parentNode; return n; };
-  const out = []; let i = 0;
-  while (i < pars.length) {
-    const body = bodyOf(pars[i].p);
-    let j = i + 1;
-    while (j < pars.length && bodyOf(pars[j].p) === body && pars[j].full.trim().length <= 24 && /^\p{Ll}/u.test(pars[j].full.trim())
-           && pars[j - 1].full.trim().length <= 24 && !/[.!?:;]$/.test(pars[j - 1].full.trim())) j++;
-    if (j - i > 1) {
-      const group = pars.slice(i, j);
-      const first = group[0];
-      first.full = group.map(g => g.full.trim()).join(' ');
-      first.parts = [{ r: first.parts[0].r, ts: first.parts.flatMap(x => x.ts), text: first.full }];
-      first.merged = group.slice(1);
-      out.push(first);
-    } else out.push(pars[i]);
-    i = j;
-  }
-  return out;
-}
-function paragraphToTagged(par) {
-  if (par.parts.length === 1) return { tagged: escXml(par.parts[0].text), simple: true };
-  return { tagged: par.parts.map((x, i) => `<r${i}>${escXml(x.text)}</r${i}>`).join(''), simple: false };
-}
-function applyTranslation(par, translated, simple) {
-  const parts = par.parts;
-  const setText = (x, s) => { x.ts[0].textContent = s; x.ts[0].setAttribute('xml:space', 'preserve'); for (let k = 1; k < x.ts.length; k++) x.ts[k].textContent = ''; };
-  if (simple) {
-    setText(parts[0], translated.replace(/<[^>]+>/g, ''));
-    (par.merged || []).forEach(m => m.p.parentNode && m.p.parentNode.removeChild(m.p));
-    return;
-  }
-  const pieces = new Array(parts.length).fill(''); let last = 0;
-  const re = /<r(\d+)>([\s\S]*?)<\/r\1>|([^<]+)|<[^>]*>/g; let m;
-  while ((m = re.exec(translated))) {
-    if (m[1] !== undefined) { const k = +m[1]; if (k < parts.length) { pieces[k] += m[2].replace(/<[^>]+>/g, ''); last = k; } }
-    else if (m[3]) pieces[last] += m[3];
-  }
-  const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-  parts.forEach((x, k) => setText(x, unesc(pieces[k])));
-}
-let _mctx = null;
-function textWidthPt(text, sizePt, bold) {
-  if (!_mctx) _mctx = makeCanvas(10, 10).getContext('2d');
-  _mctx.font = `${bold ? 'bold ' : ''}100px Arial, Helvetica, sans-serif`;
-  return _mctx.measureText(text).width * sizePt / 100;
-}
-function fitPptxBodies(doc, cfg, bodies) {
-  if (cfg !== OFFICE.pptx) return;
-  const A = cfg.ns, EMU = 12700;
-  for (const body of bodies) {
-    const sp = body.parentNode;
-    const xfrm = sp && sp.getElementsByTagNameNS(A, 'xfrm')[0];
-    const ext = xfrm && Array.from(xfrm.childNodes).find(n => n.localName === 'ext');
-    const bodyPr = Array.from(body.childNodes).find(n => n.localName === 'bodyPr');
-    const rPrs = Array.from(body.getElementsByTagNameNS(A, 'rPr')).concat(Array.from(body.getElementsByTagNameNS(A, 'endParaRPr')));
-    const sizes = rPrs.map(r => +r.getAttribute('sz') || 0).filter(Boolean);
-    if (!ext || !sizes.length) {
-      if (bodyPr) {
-        Array.from(bodyPr.childNodes).forEach(n => { if (/^(noAutofit|spAutoFit|normAutofit)$/.test(n.localName)) bodyPr.removeChild(n); });
-        bodyPr.insertBefore(doc.createElementNS(A, 'a:normAutofit'), bodyPr.firstChild);
-      }
-      continue;
-    }
-    // Google Slides пише sz="5500" + normAutofit fontScale="25000": реальний розмір = sz × fontScale. Раніше це ігнорувалось → текст зменшувався двічі.
-    const nAuto = bodyPr && Array.from(bodyPr.childNodes).find(n => n.localName === 'normAutofit');
-    const fs = nAuto && nAuto.getAttribute('fontScale') ? (+nAuto.getAttribute('fontScale') / 100000 || 1) : 1;
-    const ins = k => (bodyPr && bodyPr.hasAttribute(k) ? +bodyPr.getAttribute(k) : (k[0] === 'l' || k[0] === 'r' ? 91440 : 45720)) / EMU;
-    const W = +ext.getAttribute('cx') / EMU - ins('lIns') - ins('rIns');
-    const H = +ext.getAttribute('cy') / EMU - ins('tIns') - ins('bIns');
-    if (W < 10) continue;
-    const paras = Array.from(body.getElementsByTagNameNS(A, 'p')).map(p => {
-      const runs = Array.from(p.getElementsByTagNameNS(A, 'r'));
-      const text = runs.map(r => Array.from(r.getElementsByTagNameNS(A, 't')).map(t => t.textContent).join('')).join('');
-      const sz = (runs.map(r => { const rp = Array.from(r.childNodes).find(n => n.localName === 'rPr'); return rp && +rp.getAttribute('sz'); }).find(Boolean)) || sizes[0];
-      const bold = runs.some(r => { const rp = Array.from(r.childNodes).find(n => n.localName === 'rPr'); return rp && rp.getAttribute('b') === '1'; });
-      return { text, sz: sz / 100 * fs, bold };
-    });
-    const need = f => {
-      let h = 0, wordOk = true;
-      for (const p of paras) {
-        const s = p.sz * f;
-        if (!p.text.trim()) { h += s * 1.2; continue; }
-        const longest = Math.max(...p.text.split(/\s+/).map(w => textWidthPt(w, s, p.bold)));
-        if (longest > W * 1.02) wordOk = false;
-        let lines = 1, cur = 0; const sp = textWidthPt(' ', s, p.bold);
-        for (const w of p.text.split(/\s+/).filter(Boolean)) { const ww = textWidthPt(w, s, p.bold); if (cur && cur + sp + ww > W) { lines++; cur = ww; } else cur += (cur ? sp : 0) + ww; }
-        h += lines * s * 1.2;
-      }
-      return { h, wordOk };
-    };
-
-    const allow = H * 1.02; // Жорсткий ліміт на висоту, щоб текст не вилазив за краї
-    let f = 1;
-    for (let k = 0; k < 40; k++) { const r = need(f); if (r.wordOk && r.h <= allow) break; f *= 0.95; if (f < 0.3) { f = 0.3; break; } }
-    const k = f * fs; // підсумковий множник відносно записаного sz
-    if (k > 0.995 && k < 1.005) continue;
-    rPrs.forEach(r => { const v = +r.getAttribute('sz'); if (v) r.setAttribute('sz', String(Math.max(600, Math.round(v * k / 50) * 50))); });
-    Array.from(body.getElementsByTagNameNS(A, 'r')).forEach(r => {
-      let rp = Array.from(r.childNodes).find(n => n.localName === 'rPr');
-      if (!rp) { rp = doc.createElementNS(A, 'a:rPr'); r.insertBefore(rp, r.firstChild); }
-      if (!rp.getAttribute('sz')) rp.setAttribute('sz', String(Math.max(600, Math.round(sizes[0] * k / 50) * 50)));
-    });
-    // розмір вже «запечений» у sz — старий fontScale/lnSpcReduction більше не потрібні (інакше шрифт зменшиться вдруге)
-    if (nAuto) { nAuto.removeAttribute('fontScale'); nAuto.removeAttribute('lnSpcReduction'); }
-  }
-}
-
-async function processOffice(file, kind, ui) {
-  await loadScript(CDN.jszip);
-  const cfg = OFFICE[kind];
-  const zip = await JSZip.loadAsync(file);
-  const names = Object.keys(zip.files);
-  const xmlNames = names.filter(n => cfg.parts.test(n)).sort((a, b) => (parseInt(a.match(/\d+/)) || 0) - (parseInt(b.match(/\d+/)) || 0));
-  const media = names.filter(n => cfg.media.test(n));
-  ui.total(xmlNames.length + media.length);
-  let step = 0, allText = '';
-  for (const name of xmlNames) {
-    if (ui.cancelled()) throw new Error('cancelled');
-    step++; ui.stage(step, 'translate');
-    const xml = await zip.file(name).async('string');
-    const doc = new DOMParser().parseFromString(xml, 'application/xml');
-    const pars = mergeLabelParagraphs(officeParagraphs(doc, cfg));
-    allText += pars.map(p => p.full).join('\n') + '\n';
-    if (pars.length) {
-      const tagged = pars.map(paragraphToTagged);
-      const context = pars.map(p => p.full).join('\n').slice(0, 3800);
-      const tr = await translateTexts(tagged.map(t => t.tagged), context, true);
-      const plainIdx = [];
-      tr.forEach((t, i) => {
-        if (tagged[i].simple || !t) return;
-        const words = t.replace(/<[^>]+>/g, ' ').toLowerCase().match(/\p{L}{4,}/gu) || [];
-        const src = pars[i].full.toLowerCase().match(/\p{L}{4,}/gu) || [];
-        const dupT = words.length - new Set(words).size, dupS = src.length - new Set(src).size;
-        if (dupT > dupS) plainIdx.push(i);
-      });
-      if (plainIdx.length) {
-        const again = await translateTexts(plainIdx.map(i => escXml(pars[i].full)), context, true);
-        plainIdx.forEach((i, k) => {
-          const p = pars[i]; p.parts.slice(1).forEach(x => x.ts.forEach(t => t.textContent = ''));
-          tr[i] = again[k]; tagged[i].simple = true; p.parts = [p.parts[0]];
-        });
-      }
-      const bodies = new Set();
-      pars.forEach((par, i) => {
-        if (!tr[i]) return;
-        const body = (function f(n) { while (n && n.localName !== 'txBody') n = n.parentNode; return n; })(par.p);
-        applyTranslation(par, tr[i], tagged[i].simple);
-        if (body) bodies.add(body);
-      });
-      fitPptxBodies(doc, cfg, bodies);
-      
-      // --- ФІКС: ВИНЕСЕННЯ ТЕКСТУ НА ПЕРЕДНІЙ ПЛАН (ЩОБ НЕ ХОВАВСЯ ЗА КАРТИНКАМИ) ---
-      if (kind === 'pptx' && /slide\d+\.xml/.test(name)) {
-        const shapesToFront = new Set();
-        pars.forEach(par => {
-          let n = par.p;
-          // Шукаємо батьківський елемент "sp" (фігуру), у якому лежить текст
-          while (n && n.localName !== 'sp') n = n.parentNode;
-          if (n && n.parentNode) shapesToFront.add(n);
-        });
-        // Переміщуємо фігуру в кінець списку вузлів, що означає "на передній план"
-        shapesToFront.forEach(sp => sp.parentNode.appendChild(sp));
-      }
-      // -------------------------------------------------------------------------------
-
-      zip.file(name, new XMLSerializer().serializeToString(doc));
-    }
-    ui.done(step);
-  }
-  let mi = 0;
-  const imgWorker = async () => {
-    while (mi < media.length) {
-      const name = media[mi++];
-      if (ui.cancelled()) throw new Error('cancelled');
-      const my = ++step; ui.stage(my, 'ocr');
-      try {
-        const data = await zip.file(name).async('blob');
-        const typed = new Blob([data], { type: /\.png$/i.test(name) ? 'image/png' : 'image/jpeg' });
-        const probe = await loadImage(typed);
-        const st = imageStats(probe);
-        const photo = st.white < 0.2 && st.bins > 200;
-        if (!photo && probe.naturalWidth >= 100 && probe.naturalHeight >= 60 && probe.naturalWidth * probe.naturalHeight <= 16e6) {
-          const { canvas, res } = await processImageBlob(typed, null, my, true, allText.slice(0, 2500));
-          if (res.blocks.length) zip.file(name, await canvasToBlob(canvas, typed.type, 0.9));
-          freeCanvas(canvas);
-        }
-      } catch (e) { console.warn('image', name, e); }
-      ui.done(my);
-    }
-  };
-  await Promise.all([imgWorker(), imgWorker(), imgWorker()]);
-  const mime = kind === 'pptx' ? 'application/vnd.openxmlformats-officedocument.presentationml.presentation' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-  return await zip.generateAsync({ type: 'blob', mimeType: mime, compression: 'DEFLATE' });
-}
-
-async function pagesToPdf(pages, getBlob) {
-  await loadScript(CDN.jspdf);
-  const { jsPDF } = window.jspdf;
-  let pdf = null;
-  for (const p of pages) {
-    const blob = await getBlob(p);
-    const data = new Uint8Array(await blob.arrayBuffer());
-    const w = p.w * 0.75, h = p.h * 0.75;
-    if (!pdf) pdf = new jsPDF({ orientation: w > h ? 'l' : 'p', unit: 'pt', format: [w, h], compress: true });
-    else pdf.addPage([w, h], w > h ? 'l' : 'p');
-    pdf.addImage(data, 'JPEG', 0, 0, w, h, undefined, 'FAST');
-  }
-  return pdf.output('blob');
-}
-
-window.Engine = { processPdf, processImage, processOffice, pagesToPdf, QuotaError, CDN, loadScript };
-
-</script>
-<script>
-/* =====================================================================
-   ІНТЕРФЕЙС
-   ===================================================================== */
-const $ = s => document.querySelector(s);
-const T = {
-  uk: {
-    upload: 'Завантажити файл', drop: 'презентацію', orCode: 'дивитись з кімто по коду', open: 'Відкрити',
-    recent: 'Нещодавні', cancel: 'Скасувати', share: 'Код', download: 'PDF', dlPres: 'Скачати презентацію', dlDoc: 'Скачати документ', downloadFile: 'Завантажити',
-    read: 'Читаю сторінку', ocr: 'Шукаю текст на картинках', translate: 'Перекладаю', paint: 'Малюю переклад',
-    page: 'Сторінка {i} з {n}', part: 'Частина {i} з {n}', ocrLoad: 'Завантажую розпізнавання тексту… {p}%',
-    hashing: 'Перевіряю, чи вже перекладали цей файл', cached: 'Вже перекладено, відкриваю', saving: 'Зберігаю для класу… {i}/{n}',
-    codeLabel: 'КОД ДЛЯ КЛАСУ', shareNote: 'Учні відкривають сайт і вводять цей код. Переклад відкриється одразу.', copy: 'Копіювати',
-    copied: 'Скопійовано', notFound: 'Код не знайдено', noCloud: 'Коди ще не налаштовані на сервері',
-    unsupported: 'Цей формат поки не підтримується. Збережи файл як PDF.', keynote: 'Keynote: Файл -> Експорт -> PDF, потім завантаж PDF.',
-    oldOffice: 'Старий формат. Збережи як .pptx/.docx або PDF.', quota: 'Ліміт перекладів на цей місяць вичерпано. Спробуй пізніше.',
-    net: 'Немає зв’язку з сервером. Перевір інтернет.', fail: 'Щось пішло не так. Спробуй ще раз або збережи файл як PDF.',
-    tooBig: 'Файл завеликий (макс. 80 МБ).', tapHint: 'Натисни на текст — побачиш оригінал', savingShort: 'Зберігаю…',
-    officeNoCloud: 'Переклад готовий, завантаж файл і відкрий у Google Slides', original: 'ОРИГІНАЛ', translation: 'ПЕРЕКЛАД',
-    pagesWord: 'стор.', wait: 'Зачекай, переклад ще зберігається'
-  },
-  sv: {
-    upload: 'Ladda upp fil', drop: 'eller dra filen hit', orCode: 'eller skriv koden från läraren', open: 'Öppna',
-    recent: 'Senaste', cancel: 'Avbryt', share: 'Kod', download: 'PDF', dlPres: 'Ladda ner presentationen', dlDoc: 'Ladda ner dokumentet', downloadFile: 'Ladda ner',
-    read: 'Läser sidan', ocr: 'Letar text i bilder', translate: 'Översätter', paint: 'Ritar översättningen',
-    page: 'Sida {i} av {n}', part: 'Del {i} av {n}', ocrLoad: 'Laddar textigenkänning… {p}%',
-    hashing: 'Kollar om filen redan är översatt', cached: 'Redan översatt, öppnar', saving: 'Sparar för klassen… {i}/{n}',
-    codeLabel: 'KOD FÖR KLASSEN', shareNote: 'Eleverna öppnar sidan och skriver koden. Översättningen öppnas direkt.', copy: 'Kopiera',
-    copied: 'Kopierat', notFound: 'Koden finns inte', noCloud: 'Koder är inte inställda på servern än',
-    unsupported: 'Formatet stöds inte än. Spara filen som PDF.', keynote: 'Keynote: Arkiv -> Exportera -> PDF, ladda sedan upp PDF:en.',
-    oldOffice: 'Gammalt format. Spara som .pptx/.docx eller PDF.', quota: 'Månadens översättningskvot är slut. Försök senare.',
-    net: 'Ingen kontakt med servern. Kolla internet.', fail: 'Något gick fel. Försök igen eller spara filen som PDF.',
-    tooBig: 'Filen är för stor (max 80 MB).', tapHint: 'Tryck på texten för att se originalet', savingShort: 'Sparar…',
-    officeNoCloud: 'Översättningen är klar, ladda ner filen och öppna i Google Slides', original: 'ORIGINAL', translation: 'ÖVERSÄTTNING',
-    pagesWord: 'sid.', wait: 'Vänta, översättningen sparas fortfarande'
-  }
-};
-let LANG = (() => { try { return localStorage.getItem('lang') || ((navigator.language || '').startsWith('sv') ? 'sv' : 'uk'); } catch (e) { return 'uk'; } })();
-const t = (k, v) => (T[LANG][k] || k).replace(/\{(\w+)\}/g, (_, x) => v && v[x] !== undefined ? v[x] : '');
-function applyLang() {
-  document.documentElement.lang = LANG === 'sv' ? 'sv' : 'uk';
-  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
-  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
-  renderRecent();
-}
-document.querySelectorAll('#lang button').forEach(b => b.onclick = () => { LANG = b.dataset.l; try { localStorage.setItem('lang', LANG); } catch (e) {} applyLang(); });
-
-function show(id) { ['home', 'work', 'view'].forEach(s => $('#' + s).classList.toggle('hidden', s !== id)); $('#scene').classList.toggle('hidden', id === 'view'); $('#lang').classList.toggle('hidden', id === 'view'); }
-
-(function stars() {
-  const box = $('#stars'); let h = '';
-  for (let i = 0; i < 46; i++) {
-    const x = Math.random() * 100, y = Math.random() * 60, r = Math.random();
-    h += `<i class="${r < 0.12 ? 'r' : r < 0.25 ? 'b' : ''} ${r > 0.8 ? 't' : ''}" style="left:${x}%;top:${y}%;animation-delay:${(Math.random() * 3).toFixed(1)}s"></i>`;
-  }
-  box.innerHTML = h;
-})();
-
-let CLOUD = null;
-async function cloudOn() {
-  if (CLOUD !== null) return CLOUD;
-  try { const r = await fetch('/api/doc?cfg=1'); CLOUD = r.ok && (await r.json()).cloud; } catch (e) { CLOUD = false; }
-  return CLOUD;
-}
-async function getDoc(q) { const r = await fetch('/api/doc?' + q); if (r.status === 404) return null; if (r.status === 503) throw new Error('noCloud'); if (!r.ok) throw new Error('net'); return r.json(); }
-let _blobMod = null;
-async function uploadBlob(path, blob) {
-  if (!_blobMod) _blobMod = await import(Engine.CDN.blob);
-  const res = await _blobMod.upload(path, blob, { access: 'public', handleUploadUrl: '/api/upload', contentType: blob.type });
-  return res.url;
-}
-
-function recentList() { try { return JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) { return []; } }
-function addRecent(meta) {
-  const list = recentList().filter(r => r.code !== meta.code);
-  list.unshift({ code: meta.code, title: meta.title, n: meta.pages ? meta.pages.length : 0 });
-  try { localStorage.setItem('recent', JSON.stringify(list.slice(0, 6))); } catch (e) {}
-  renderRecent();
-}
-function renderRecent() {
-  const list = recentList(); const box = $('#recent');
-  box.classList.toggle('hidden', !list.length);
-  box.innerHTML = list.length ? `<div class="lbl">${t('recent')}</div>` + list.map(r => `<a href="?d=${r.code}" data-code="${r.code}"><span>${esc(r.title || r.code)}</span><span>${r.code}</span></a>`).join('') : '';
-  box.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); openCode(a.dataset.code); });
-}
-const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-const fileInput = $('#file');
-$('#pick').onclick = () => fileInput.click();
-fileInput.onchange = () => { if (fileInput.files[0]) startFile(fileInput.files[0]); fileInput.value = ''; };
-const drop = $('#drop');
-['dragenter', 'dragover'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); if (!$('#home').classList.contains('hidden')) drop.classList.add('over'); }));
-['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); if (ev === 'dragleave' && e.relatedTarget) return; drop.classList.remove('over'); }));
-document.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f && !$('#home').classList.contains('hidden')) startFile(f); });
-const codeInput = $('#code');
-codeInput.oninput = () => { codeInput.value = codeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); $('#err').textContent = ''; };
-codeInput.onkeydown = e => { if (e.key === 'Enter') $('#open').click(); };
-$('#open').onclick = () => { const c = codeInput.value.trim(); if (c.length === 5) openCode(c); else codeInput.focus(); };
-function homeError(msg) { show('home'); $('#err').textContent = msg; }
-
-async function openCode(code) {
-  $('#err').textContent = '';
-  try {
-    const meta = await getDoc('code=' + encodeURIComponent(code));
-    if (!meta) return homeError(t('notFound'));
-    openViewer(fromMeta(meta)); addRecent(meta);
-    history.replaceState(null, '', '?d=' + meta.code);
-  } catch (e) { homeError(t(e.message === 'noCloud' ? 'noCloud' : 'net')); }
-}
-function fromMeta(meta) {
-  return { title: meta.title, kind: meta.kind, code: meta.code, fileUrl: meta.file, pages: (meta.pages || []).map(p => ({ w: p.w, h: p.h, uk: p.uk, sv: p.sv, blocks: p.blocks || [] })) };
-}
-
-let job = null;
-function kindOf(f) {
-  const n = (f.name || '').toLowerCase();
-  if (n.endsWith('.pdf') || f.type === 'application/pdf') return 'pdf';
-  if (n.endsWith('.pptx')) return 'pptx';
-  if (n.endsWith('.docx')) return 'docx';
-  if (/\.(jpe?g|png|webp)$/.test(n) || /^image\/(jpeg|png|webp)$/.test(f.type)) return 'image';
-  if (n.endsWith('.key')) return 'keynote';
-  if (/\.(ppt|doc|pps|odp|odt)$/.test(n)) return 'old';
-  if (/\.(heic|heif)$/.test(n)) return 'image';
-  return 'unknown';
-}
-async function sha256(buf) { const h = await crypto.subtle.digest('SHA-256', buf); return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join(''); }
-
-async function startFile(file) {
-  const kind = kindOf(file);
-  if (kind === 'keynote') return homeError(t('keynote'));
-  if (kind === 'old') return homeError(t('oldOffice'));
-  if (kind === 'unknown') return homeError(t('unsupported'));
-  if (file.size > 80 * 1024 * 1024) return homeError(t('tooBig'));
-  const title = file.name.replace(/\.[^.]+$/, '');
-  job = { cancelled: false, total: 1, done: new Set(), title };
-  show('work'); $('#w-title').textContent = title; drawBar(0); setStage(t('hashing'), '');
-  try {
-    const buf = await file.arrayBuffer();
-    let hash = null;
-    try { hash = await sha256(buf); } catch (e) {}
-    if (hash && !new URLSearchParams(location.search).has('nocache') && await cloudOn()) {
-      try { const meta = await getDoc('hash=' + hash); if (meta) { setStage(t('cached'), ''); drawBar(1); openViewer(fromMeta(meta)); addRecent(meta); history.replaceState(null, '', '?d=' + meta.code); return; } } catch (e) {}
-    }
-    const ui = makeUi(kind);
-    let doc;
-    if (kind === 'pdf') doc = { title, kind, pages: await Engine.processPdf(buf, ui) };
-    else if (kind === 'image') doc = { title, kind, pages: await Engine.processImage(file, ui) };
-    else doc = { title, kind, fileBlob: await Engine.processOffice(new Blob([buf]), kind, ui), fileName: file.name.replace(/(\.[^.]+)$/, ' (UA)$1') };
-    if (job.cancelled) return;
-    doc.pages = doc.pages || [];
-    doc.pages.forEach(p => { p.uk = p.ukBlob ? URL.createObjectURL(p.ukBlob) : ''; p.sv = p.svBlob ? URL.createObjectURL(p.svBlob) : p.uk; });
-    if (doc.fileBlob) doc.fileUrlLocal = URL.createObjectURL(doc.fileBlob);
-    doc.saving = true;
-    openViewer(doc);
-    saveDoc(doc, hash);
-  } catch (e) {
-    console.error(e);
-    if (e && e.message === 'cancelled') return show('home');
-    homeError(e instanceof Engine.QuotaError ? t('quota') : e && e.message === 'net' ? t('net') : t('fail'));
-  }
-}
-$('#w-cancel').onclick = () => { if (job) job.cancelled = true; show('home'); };
-
-function makeUi(kind) {
-  const word = kind === 'pdf' || kind === 'image' ? 'page' : 'part';
-  return {
-    total: n => { job.total = n; drawBar(0); },
-    stage: (i, s) => { if (!job.cancelled) setStage(t(s) + '…', t(word, { i, n: job.total })); },
-    done: i => { job.done.add(i); drawBar(job.done.size / job.total); },
-    ocrLoad: p => setSub(t('ocrLoad', { p: Math.round(p * 100) })),
-    cancelled: () => job.cancelled
-  };
-}
-function drawBar(frac) {
-  const n = 20, on = Math.round(frac * n);
-  $('#w-bar').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('');
-}
-function setStage(a, b) { $('#w-stage').innerHTML = esc(a).replace(/…$/, '<span class="blink">…</span>'); $('#w-sub').textContent = b || ''; }
-function setSub(b) { $('#w-sub').textContent = b; }
-
-async function saveDoc(doc, hash) {
-  if (!(await cloudOn())) { 
-    doc.saving = false; 
-    updateShareBtn(); 
-    if (CUR === doc && (doc.kind === 'pptx' || doc.kind === 'docx')) showOffice(doc);
-    return; 
-  }
-  try {
-    const { code } = await (await fetch('/api/doc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'new' }) })).json();
-    if (!code) throw new Error('code');
-    const meta = { title: doc.title, kind: doc.kind, pages: [], file: '' };
-    let done = 0; const n = doc.pages.length * 2 + (doc.fileBlob ? 1 : 0);
-    const tick = () => { done++; doc.saveProgress = done / n; updateShareBtn(); };
-    if (doc.fileBlob) { meta.file = await uploadBlob(`docs/${code}/${doc.kind === 'pptx' ? 'file.pptx' : 'file.docx'}`, doc.fileBlob); tick(); }
-    const urls = new Array(doc.pages.length);
-    let k = 0;
-    await Promise.all(Array.from({ length: 3 }, async () => {
-      while (k < doc.pages.length) {
-        const i = k++; const p = doc.pages[i];
-        const uk = await uploadBlob(`docs/${code}/p${i + 1}-uk.jpg`, p.ukBlob); tick();
-        const sv = p.svBlob === p.ukBlob ? uk : await uploadBlob(`docs/${code}/p${i + 1}-sv.jpg`, p.svBlob); tick();
-        urls[i] = { w: p.w, h: p.h, uk, sv, blocks: p.blocks };
-      }
-    }));
-    meta.pages = urls;
-    const r = await fetch('/api/doc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'finish', code, hash, meta }) });
-    if (!r.ok) throw new Error('finish');
-    doc.code = code; doc.saving = false; doc.fileUrl = meta.file || doc.fileUrl;
-    addRecent({ code, title: doc.title, pages: urls });
-    if (CUR === doc) { 
-      history.replaceState(null, '', '?d=' + code); 
-      if (doc.kind === 'pptx' || doc.kind === 'docx') showOffice(doc); 
-    }
-  } catch (e) { 
-    console.warn('save failed', e); 
-    doc.saving = false; 
-    doc.saveFailed = true; 
-    if (CUR === doc && (doc.kind === 'pptx' || doc.kind === 'docx')) showOffice(doc);
-  }
-  updateShareBtn();
-}
-
-let CUR = null, IDX = 0, MODE = 'uk';
-function openViewer(doc) {
-  CUR = doc; IDX = 0; MODE = 'uk';
-  show('view');
-  $('#v-title').textContent = doc.title || '';
-  document.querySelectorAll('#v-mode button').forEach(b => b.classList.toggle('on', b.dataset.m === MODE));
-  const office = doc.kind === 'pptx' || doc.kind === 'docx';
-  { const sp = $('#v-dl span'); sp.dataset.t = office ? (doc.kind === 'pptx' ? 'dlPres' : 'dlDoc') : 'download'; sp.textContent = t(sp.dataset.t); }
-  $('#v-stage').classList.toggle('hidden', office);
-  $('#v-mode').classList.toggle('hidden', office);
-  ['#v-prev', '#v-next', '#v-count'].forEach(s => $(s).classList.toggle('hidden', office));
-  $('#v-office').classList.add('hidden'); $('#v-office-msg').classList.add('hidden');
-  { const r = $('#v-render'); if (r) { r.classList.add('hidden'); r.dataset.key = ''; r.innerHTML = ''; } }
-  if (office) showOffice(doc);
-  else buildPages(doc);
-  updateShareBtn();
-}
-const FONT_ALT = { 'calibri': 'Carlito', 'cambria': 'Caladea', 'arial': 'Arimo', 'helvetica': 'Arimo', 'times new roman': 'Tinos', 'courier new': 'Cousine',
-  'segoe ui': 'Open Sans', 'verdana': 'Open Sans', 'tahoma': 'Open Sans', 'trebuchet ms': 'Fira Sans', 'century gothic': 'Didact Gothic', 'georgia': 'Gelasio',
-  'comic sans ms': 'Comic Neue', 'impact': 'Anton', 'garamond': 'EB Garamond', 'calibri light': 'Carlito', 'arial narrow': 'Arimo', 'franklin gothic book': 'Libre Franklin' };
-async function loadDocFonts(buf, kind) {
-  const names = new Set(); let main = '';
-  try {
-    if (!window.JSZip) await Engine.loadScript(Engine.CDN.jszip);
-    const z = await JSZip.loadAsync(buf);
-    const files = Object.keys(z.files).filter(n => /^(ppt\/(slides|slideLayouts|slideMasters|theme)\/[^/]+\.xml|word\/(document|styles|fontTable|theme\/theme1)\.xml)$/.test(n));
-    for (const n of files) {
-      const x = await z.file(n).async('string');
-      for (const m of x.matchAll(/<a:(?:latin|ea|cs)\s+typeface="([^"]+)"/g)) if (!m[1].startsWith('+') && !m[1].startsWith('#')) names.add(m[1]);
-      for (const m of x.matchAll(/w:ascii="([^"]+)"/g)) names.add(m[1]);
-      for (const m of x.matchAll(/<w:font w:name="([^"]+)"/g)) names.add(m[1]);
-      if (!main && /theme/.test(n)) { const mm = x.match(/<a:minorFont>\s*<a:latin\s+typeface="([^"]+)"/); if (mm) main = mm[1]; }
-    }
-  } catch (e) { console.warn('fonts scan', e); }
-  const list = [...names].filter(n => !/^(Symbol|Wingdings.*|Webdings|Segoe UI Emoji)$/i.test(n));
-  list.forEach(n => {
-    const fam = FONT_ALT[n.toLowerCase()] || n;
-    const id = 'gf-' + fam.replace(/\W/g, '');
-    if (document.getElementById(id)) return;
-    const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fam).replace(/%20/g, '+') + ':ital,wght@0,400;0,700;1,400;1,700&display=swap';
-    l.onerror = () => l.remove();
-    document.head.appendChild(l);
-  });
-  const stack = n => '"' + n + '"' + (FONT_ALT[n.toLowerCase()] ? ',"' + FONT_ALT[n.toLowerCase()] + '"' : '');
-  main = main || list[0] || 'Calibri';
-  return { main: stack(main) + ',Arial,Arimo,sans-serif', stack, names: list };
-}
-function applyDocFonts(box, fonts) {
-  box.querySelectorAll('[style*="font-family"]').forEach(el => {
-    const ff = el.style.fontFamily; if (!ff) return;
-    const first = ff.split(',')[0].replace(/["']/g, '').trim();
-    el.style.fontFamily = fonts.stack(first) + ',Arial,Arimo,sans-serif';
-  });
-}
-function showOffice(doc) {
-  const frame = $('#v-office'), msg = $('#v-office-msg');
-  let box = $('#v-render');
-  if (!box) { box = document.createElement('div'); box.id = 'v-render'; box.style.cssText = 'flex:1;width:100%;overflow:auto;background:#555;-webkit-overflow-scrolling:touch;font-family:Calibri,Carlito,Arial,Arimo,sans-serif;'; frame.parentNode.insertBefore(box, frame); }
-  const src = doc.fileBlob || doc.fileUrl;
-  if (!src) {
-    box.classList.add('hidden'); frame.classList.add('hidden'); msg.classList.remove('hidden');
-    msg.innerHTML = `<div>${esc(doc.saving ? t('savingShort') : t('officeNoCloud'))}</div>`;
-    return;
-  }
-  if (box.dataset.key === doc.kind + ':' + (doc.code || doc.title)) { box.classList.remove('hidden'); return; }
-  msg.classList.add('hidden'); frame.classList.add('hidden'); box.classList.remove('hidden');
-  box.innerHTML = '<div style="color:#fff;padding:30px;text-align:center;font-size:13px">…</div>';
-  (async () => {
-    try {
-      const blob = doc.fileBlob || await (await fetch(doc.fileUrl)).blob();
-      const buf = await blob.arrayBuffer();
-      box.innerHTML = '';
-      const fonts = await loadDocFonts(buf, doc.kind);
-      box.style.fontFamily = fonts.main;
-      if (doc.kind === 'pptx') {
-        if (!window.pptxPreview) await Engine.loadScript('https://cdn.jsdelivr.net/npm/pptx-preview@1.0.5/dist/pptx-preview.umd.js');
-        const w = Math.min(box.clientWidth - 20, 1100) || 900;
-        const pv = window.pptxPreview.init(box, { width: w, height: Math.round(w * 9 / 16) });
-        await pv.preview(buf);
-        
-        // --- ФІКС КВАДРАТИКІВ (БАГ БІБЛІОТЕКИ PPTX-PREVIEW) ---
-        // Бібліотека предперегляду часто помилково малює маркери списків на порожніх рядках.
-        // Оскільки в реальному PPTX їх немає, ми просто вичищаємо ці символи з HTML.
-        const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null, false);
-        let n;
-        while ((n = walker.nextNode())) {
-          // Шукаємо будь-які квадратні маркери і стираємо їх
-          if (/[■▪◼▫◻]/.test(n.nodeValue)) {
-            n.nodeValue = n.nodeValue.replace(/[■▪◼▫◻]/g, '');
-          }
-        }
-        // --------------------------------------------------------
-
-        box.querySelectorAll('canvas,div').forEach(() => {});
-      } else {
-        if (!window.JSZip) await Engine.loadScript(Engine.CDN.jszip);
-        if (!window.docx) await Engine.loadScript('https://cdn.jsdelivr.net/npm/docx-preview@0.3.3/dist/docx-preview.min.js');
-        await window.docx.renderAsync(buf, box, null, { inWrapper: true, ignoreWidth: false });
-      }
-      try { await document.fonts.ready; } catch (e) {}
-      applyDocFonts(box, fonts);
-      box.dataset.key = doc.kind + ':' + (doc.code || doc.title);
-    } catch (e) {
-      console.error('render failed', e);
-      box.classList.add('hidden');
-      if (doc.fileUrl) {
-        frame.src = 'https://docs.google.com/gview?embedded=1&url=' + encodeURIComponent(doc.fileUrl);
-        frame.classList.remove('hidden');
-      } else { msg.classList.remove('hidden'); msg.innerHTML = '<div>Не вдалося показати. Натисни PDF/завантажити.</div>'; }
-    }
-  })();
-}
-function buildPages(doc) {
-  const wrap = $('#v-pages');
-  wrap.innerHTML = doc.pages.map((p, i) => `<div class="pg" data-i="${i}"><div class="holder"><img alt="" draggable="false" data-i="${i}"><div class="hot"></div></div></div>`).join('');
-  loadAround(); goto(0, true);
-}
-function pageSrc(p) { return MODE === 'uk' ? p.uk : p.sv; }
-function loadAround() {
-  document.querySelectorAll('#v-pages .pg').forEach(pg => {
-    const i = +pg.dataset.i, img = pg.querySelector('img'), p = CUR.pages[i];
-    if (Math.abs(i - IDX) <= 2) {
-      const src = pageSrc(p);
-      if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; }
-      const hot = pg.querySelector('.hot');
-      if (hot.dataset.mode !== MODE) {
-        hot.dataset.mode = MODE;
-        hot.innerHTML = MODE === 'uk' ? p.blocks.map((b, k) => `<i data-k="${k}" style="left:${b.x0 * 100}%;top:${b.y0 * 100}%;width:${(b.x1 - b.x0) * 100}%;height:${(b.y1 - b.y0) * 100}%"></i>`).join('') : '';
-      }
-    } else if (Math.abs(i - IDX) > 4 && img.dataset.src) { img.removeAttribute('src'); delete img.dataset.src; }
-  });
-}
-function goto(i, instant) {
-  if (!CUR || !CUR.pages.length) return;
-  IDX = Math.max(0, Math.min(CUR.pages.length - 1, i));
-  const pages = $('#v-pages');
-  if (instant) { pages.style.transition = 'none'; requestAnimationFrame(() => pages.style.transition = ''); }
-  pages.style.transform = `translateX(${-IDX * 100}%)`;
-  $('#v-count').textContent = `${IDX + 1} / ${CUR.pages.length}`;
-  $('#v-prev').disabled = IDX === 0; $('#v-next').disabled = IDX === CUR.pages.length - 1;
-  hideTip(); loadAround();
-}
-$('#v-prev').onclick = () => goto(IDX - 1);
-$('#v-next').onclick = () => goto(IDX + 1);
-$('#v-back').onclick = () => { show('home'); history.replaceState(null, '', location.pathname); $('#v-office').src = 'about:blank'; };
-document.querySelectorAll('#v-mode button').forEach(b => b.onclick = () => setMode(b.dataset.m));
-function setMode(m) { MODE = m; document.querySelectorAll('#v-mode button').forEach(x => x.classList.toggle('on', x.dataset.m === m)); hideTip(); loadAround(); }
-document.addEventListener('keydown', e => {
-  if ($('#view').classList.contains('hidden') || /INPUT/.test(e.target.tagName)) return;
-  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goto(IDX + 1); }
-  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goto(IDX - 1); }
-  else if (e.key.toLowerCase() === 'o' || e.key === 'Tab') { e.preventDefault(); setMode(MODE === 'uk' ? 'sv' : 'uk'); }
-  else if (e.key === 'Escape') hideTip();
-});
-(function swipe() {
-  const st = $('#v-stage'); let sx = 0, sy = 0, t0 = 0, multi = false;
-  st.addEventListener('touchstart', e => { multi = e.touches.length > 1; sx = e.touches[0].clientX; sy = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
-  st.addEventListener('touchend', e => {
-    if (multi || (window.visualViewport && window.visualViewport.scale > 1.05)) return;
-    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - t0 < 700) goto(IDX + (dx < 0 ? 1 : -1));
-  }, { passive: true });
-})();
-const tip = $('#tip');
-$('#v-pages').addEventListener('click', e => {
-  const hit = e.target.closest('.hot i');
-  if (!hit) return hideTip();
-  const b = CUR.pages[IDX].blocks[+hit.dataset.k]; if (!b) return;
-  tip.innerHTML = `<div class="k">${t('original')}</div><div class="sv">${esc(b.sv)}</div><div class="uk">${esc(b.uk)}</div>`;
-  tip.classList.remove('hidden');
-  const r = hit.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
-  let x = Math.min(window.innerWidth - tw - 10, Math.max(10, r.left + r.width / 2 - tw / 2));
-  let y = r.bottom + 10; if (y + th > window.innerHeight - 70) y = Math.max(60, r.top - th - 10);
-  tip.style.left = x + 'px'; tip.style.top = y + 'px';
-  e.stopPropagation();
-});
-function hideTip() { tip.classList.add('hidden'); }
-
-$('#v-dl').onclick = async () => {
-  if (!CUR) return;
-  const btn = $('#v-dl'); btn.disabled = true;
-  try {
-    if (CUR.kind === 'pptx' || CUR.kind === 'docx') {
-      saveAs(CUR.fileBlob || await (await fetch(CUR.fileUrl)).blob(), CUR.fileName || (CUR.title + ' (UA).' + CUR.kind));
-    } else {
-      const blob = await Engine.pagesToPdf(CUR.pages, async p => p.ukBlob || await (await fetch(p.uk)).blob());
-      saveAs(blob, (CUR.title || 'pereklad') + ' (UA).pdf');
-    }
-  } catch (e) { console.error(e); alert(t('fail')); }
-  btn.disabled = false;
-};
-function saveAs(blob, name) {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-}
-
-function updateShareBtn() {
-  const b = $('#v-share'); if (!CUR) return;
-  b.classList.toggle('hidden', !CUR.code && !CUR.saving);
-  b.disabled = !CUR.code;
-  b.querySelector('span').textContent = CUR.code ? t('share') + ' ' + CUR.code : t('savingShort') + (CUR.saveProgress ? ' ' + Math.round(CUR.saveProgress * 100) + '%' : '');
-}
-$('#v-share').onclick = () => {
-  if (!CUR || !CUR.code) return;
-  const link = location.origin + location.pathname + '?d=' + CUR.code;
-  $('#s-code').textContent = CUR.code; $('#s-link').textContent = link.replace(/^https?:\/\//, '');
-  $('#s-qr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data=' + encodeURIComponent(link);
-  $('#share').classList.remove('hidden');
-};
-$('#s-close').onclick = () => $('#share').classList.add('hidden');
-$('#share').onclick = e => { if (e.target.id === 'share') $('#share').classList.add('hidden'); };
-$('#s-copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(location.origin + location.pathname + '?d=' + CUR.code); $('#s-copy').textContent = t('copied'); setTimeout(() => $('#s-copy').textContent = t('copy'), 1500); } catch (e) {}
-};
-
-applyLang();
-(function boot() {
-  const d = new URLSearchParams(location.search).get('d');
-  if (d) openCode(d.toUpperCase());
-  cloudOn();
-})();
-
-</script>
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

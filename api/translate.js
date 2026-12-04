@@ -1,5 +1,5 @@
 // Перевод через DeepL. Ключ хранится в переменной окружения DEEPL_KEY (Vercel → Settings → Environment Variables).
-// POST { texts: [...], context?: "весь текст страницы", tags?: true }  →  { translations: [...] }
+// POST { texts: [...], context?: "весь текст страницы", tags?: true, source?: "SV", target?: "UK" }  →  { translations: [...] }
 const KEY = process.env.DEEPL_KEY || '';
 const BASE = KEY.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
 const MAX_CHARS = 40000;
@@ -14,12 +14,19 @@ module.exports = async (req, res) => {
     if (!texts.length) return res.status(200).json({ translations: [] });
     const total = texts.reduce((a, t) => a + t.length, 0);
     if (total > MAX_CHARS || texts.length > 400) return res.status(413).json({ error: 'too_big' });
-    const target = /^[A-Z]{2}(-[A-Z]{2})?$/.test(body.target || '') ? body.target : 'UK';
+    // DeepL: EN/PT/ZH як мова перекладу потребують варіанту
+    const T_FIX = { EN: 'EN-GB', PT: 'PT-PT', ZH: 'ZH-HANS' };
+    let target = String(body.target || 'UK').toUpperCase();
+    target = T_FIX[target] || target;
+    if (!/^[A-Z]{2}(-[A-Z]{2,4})?$/.test(target)) target = 'UK';
+    // явна мова оригіналу: короткі підписи («Roten», «Bladen») DeepL інакше плутає з норвезькою/німецькою
+    const source = /^[A-Z]{2}$/.test(String(body.source || '').toUpperCase()) ? String(body.source).toUpperCase() : '';
     const context = body.context ? String(body.context).slice(0, 4000) : undefined;
 
     const out = [];
     const call = async (chunk, useTags) => {
       const payload = { text: chunk, target_lang: target, preserve_formatting: true };
+      if (source && source !== target.slice(0, 2)) payload.source_lang = source;
       if (context) payload.context = context;
       if (useTags) payload.tag_handling = 'xml';
       let r, tries = 0;
