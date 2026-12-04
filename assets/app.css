@@ -80,12 +80,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .drop.over { background: var(--accent-soft); }
 .drop-title { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
 .drop-sub { color: var(--dim); font-size: 14px; margin-bottom: 14px; max-width: 360px; }
-.drop-art { position: relative; width: 156px; height: 72px; margin-bottom: 8px; }
-.drop-art span { position: absolute; width: 50px; height: 64px; border-radius: 9px; display: grid; place-items: end center; padding-bottom: 8px; font-size: 10px; font-weight: 800; color: #fff; letter-spacing: .03em;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
-.drop-art .d1 { left: 0; top: 8px; background: #e5484d; transform: rotate(-10deg); }
-.drop-art .d2 { left: 53px; top: 0; background: #f08c2e; z-index: 1; }
-.drop-art .d3 { left: 106px; top: 8px; background: #3b82f6; transform: rotate(10deg); }
+.drop-art { width: 96px; height: 96px; margin-bottom: 6px; }
+.drop-art .app-ico { width: 96px; height: 96px; stroke: none; }
 #file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 .ccard { position: relative; padding: 26px 26px 24px; overflow: hidden; display: flex; flex-direction: column; }
@@ -108,7 +104,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .m2 i:first-child { background: var(--link); }
 .m3 { right: 40px; bottom: 0; flex-direction: row; align-items: center; gap: 8px; padding: 10px 14px; background: var(--accent); color: #fff; font-size: 15px; }
 
-.hero { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin: 56px 6px 10px; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin: 48px 6px 0; }
 .hero h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; max-width: 620px; }
 .hero p { margin-top: 14px; font-size: 17px; color: var(--text-2); max-width: 620px; }
 .feats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }

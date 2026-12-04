@@ -50,7 +50,16 @@
           </div>
           <div class="drop" id="drop">
             <div class="drop-art" aria-hidden="true">
-              <span class="d1">PDF</span><span class="d2">PPTX</span><span class="d3">DOCX</span>
+              <svg viewBox="0 0 120 120" class="app-ico"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".18"/></filter></defs>
+                <rect x="6" y="6" width="108" height="108" rx="30" fill="#fff" filter="url(#sh)"/>
+                <path d="M30 24h26l12 12v42a4 4 0 0 1-4 4H30a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z" fill="#4285f4"/>
+                <path d="M56 24l12 12H60a4 4 0 0 1-4-4z" fill="#a8c7fa"/>
+                <path d="M34 46h22M34 53h22M34 60h22M34 67h16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M58 58h22l12 12v26a6 6 0 0 1-6 6H58a6 6 0 0 1-6-6V64a6 6 0 0 1 6-6z" fill="#ea4335"/>
+                <text x="71" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#fff">PDF</text>
+                <path d="M72 22c10 1 17 7 19 16" stroke="#ea4335" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M86 35l5 4 3-6" stroke="#ea4335" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M28 88c1 8 7 12 16 12" stroke="#4285f4" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M40 95l5 5-5 4" stroke="#4285f4" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
             <div class="drop-title" data-t="dropTitle"></div>
             <div class="drop-sub" data-t="dropSub"></div>
@@ -77,10 +86,6 @@
       <div class="hero">
         <div class="hero-txt">
           <h1 data-t="heroTitle"></h1>
-          <p data-t="heroSub"></p>
-          <ul class="feats">
-            <li data-t="feat1"></li><li data-t="feat2"></li><li data-t="feat3"></li>
-          </ul>
         </div>
       </div>
 
@@ -93,8 +98,6 @@
         <h3 data-t="popular"></h3>
         <div class="pairs" id="pairs"></div>
       </div>
-
-      <footer class="foot"><span data-t="footer"></span></footer>
     </section>
 
     <!-- ОБРОБКА ОДНОГО ФАЙЛУ -->

@@ -1402,11 +1402,19 @@ function fitBody(body, info, st) {
         if (bp.fit === 'sp') T = Math.max(T, st.slideH - xf.y - bp.tIns - bp.bIns - 6);
         const minF = bp.fit === 'norm' ? 0.45 : 0.6;
         const Wmax = bp.wrap === 'none' ? Math.max(W, orig.widest, st.slideW - xf.x - 6) : W;
-        for (; f > minF; f *= 0.97) {
-          const r = measureParas(after, W, f, fs, lr, bp.wrap);
-          if (r.wordOk && r.h <= T && r.widest <= Wmax) break;
+        // спершу пробуємо вмістити переклад у ту ж висоту, що й оригінал (щоб текст не «з'їжджав» вниз), шрифт не менше 85%
+        let ok1 = false;
+        if (bp.fit !== 'sp') for (let g = 1; g >= 0.85; g *= 0.98) {
+          const r = measureParas(after, W, g, fs, lr, bp.wrap);
+          if (r.wordOk && r.h <= Math.min(T, orig.h * 1.03) && r.widest <= Wmax) { f = g; ok1 = true; break; }
         }
-        f = Math.max(f, minF);
+        if (!ok1) {
+          for (; f > minF; f *= 0.97) {
+            const r = measureParas(after, W, f, fs, lr, bp.wrap);
+            if (r.wordOk && r.h <= T && r.widest <= Wmax) break;
+          }
+          f = Math.max(f, minF);
+        }
       }
     } else if (origChars && newChars / origChars > 1.2) f = Math.max(0.8, Math.sqrt(1.15 * origChars / newChars));
   }

@@ -12,7 +12,7 @@ const T = {
   uk: {
     brand: 'Переклад', navDocs: 'Документи', navFiles: 'Файли', navCode: 'За кодом', navHistory: 'Історія',
     dropTitle: 'Перетягніть файли сюди', dropSub: 'PDF, PowerPoint, Word або фото. Можна кілька файлів одразу.', pick: 'Вибрати файли',
-    codeTitle: 'Відкрити за кодом', codePill: 'для класу', codeSub: 'Вчитель уже переклав файл? Введіть код із 5 символів — переклад відкриється одразу.', open: 'Відкрити',
+    codeTitle: 'Відкрити за кодом', codePill: 'для класу', codeSub: 'Введи код від вчителя, якщо він уже переклав презентацію', open: 'Відкрити',
     heroTitle: 'Переклад презентацій і документів', heroSub: 'Оформлення лишається як в оригіналі: шрифти, кольори, картинки, розташування. Текст на картинках теж перекладається.',
     feat1: 'PowerPoint і Word — файлом', feat2: 'PDF — з чітким текстом', feat3: 'Оригінал поруч з перекладом',
     recent: 'Нещодавні переклади', emptyHist: 'Тут з’являться ваші переклади', popular: 'Популярні напрямки',
@@ -36,7 +36,7 @@ const T = {
   sv: {
     brand: 'Översätt', navDocs: 'Dokument', navFiles: 'Filer', navCode: 'Med kod', navHistory: 'Historik',
     dropTitle: 'Dra filerna hit', dropSub: 'PDF, PowerPoint, Word eller foto. Flera filer samtidigt går bra.', pick: 'Välj filer',
-    codeTitle: 'Öppna med kod', codePill: 'för klassen', codeSub: 'Har läraren redan översatt filen? Skriv koden med 5 tecken så öppnas översättningen direkt.', open: 'Öppna',
+    codeTitle: 'Öppna med kod', codePill: 'för klassen', codeSub: 'Skriv koden från läraren om hen redan har översatt presentationen', open: 'Öppna',
     heroTitle: 'Översätt presentationer och dokument', heroSub: 'Layouten blir som i originalet: typsnitt, färger, bilder och placering. Text i bilder översätts också.',
     feat1: 'PowerPoint och Word — som fil', feat2: 'PDF — med skarp text', feat3: 'Originalet bredvid översättningen',
     recent: 'Senaste översättningar', emptyHist: 'Här visas dina översättningar', popular: 'Populära språkpar',
