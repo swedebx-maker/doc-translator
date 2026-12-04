@@ -17,7 +17,7 @@ const T = {
     feat1: 'PowerPoint і Word — файлом', feat2: 'PDF — з чітким текстом', feat3: 'Оригінал поруч з перекладом',
     recent: 'Нещодавні переклади', emptyHist: 'Тут з’являться ваші переклади', popular: 'Популярні напрямки',
     auto: 'Визначити мову', searchLang: 'Пошук мови',
-    cancel: 'Скасувати', orig: 'Оригінал', trans: 'Переклад', exact: 'Як у PowerPoint', share: 'Код', savingShort: 'Зберігаю…',
+    cancel: 'Скасувати', orig: 'Оригінал', trans: 'Переклад', exact: 'PowerPoint', share: 'Код', savingShort: 'Зберігаю…',
     dlPdf: 'Завантажити PDF', dlPres: 'Завантажити PPTX', dlDoc: 'Завантажити DOCX',
     read: 'Читаю файл', ocr: 'Шукаю текст на картинках', translate: 'Перекладаю', paint: 'Верстаю переклад', queued: 'У черзі', done: 'Готово', error: 'Помилка',
     page: 'Сторінка {i} з {n}', part: 'Крок {i} з {n}', ocrLoad: 'Завантажую розпізнавання тексту… {p}%',
